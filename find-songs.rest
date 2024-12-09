@@ -1,9 +1,26 @@
 GET http://127.0.0.1:3000/songs?limit=10&lastKey=203d8e5f-77c2-448b-b055-7753e3800a69&sortBy=year&sortOrder=ASC&title=The 1
 
-###
+### Sort by title ASC
+GET http://127.0.0.1:3000/songs?sortBy=title&sortOrder=ASC
 
+### Sort by title DESC
+GET http://127.0.0.1:3000/songs?sortBy=title&sortOrder=DESC
+
+### Sort by artist ASC
+GET http://127.0.0.1:3000/songs?sortBy=artist&sortOrder=ASC
+
+### Sort by artist DESC
+GET http://127.0.0.1:3000/songs?sortBy=artist&sortOrder=DESC
+
+### Sort by album ASC
+GET http://127.0.0.1:3000/songs?sortBy=album&sortOrder=ASC
+
+### Sort by album DESC
+GET http://127.0.0.1:3000/songs?sortBy=album&sortOrder=DESC
+
+### Sort by year ASC
 GET http://127.0.0.1:3000/songs?sortBy=year&sortOrder=ASC
 
-###
-
+### Sort by year DESC
 GET http://127.0.0.1:3000/songs?sortBy=year&sortOrder=DESC
+

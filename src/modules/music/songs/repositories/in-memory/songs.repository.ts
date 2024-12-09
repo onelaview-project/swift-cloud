@@ -19,10 +19,20 @@ export class SongsRepository implements ISongsRepository {
 
     if (pagination.sort) {
       sortedSongs = sortedSongs.slice().sort((a, b) => {
+        let aValue = a[pagination.sort.by];
+        if (typeof aValue === 'string') {
+          aValue = aValue.toLowerCase();
+        }
+
+        let bValue = b[pagination.sort.by];
+        if (typeof bValue === 'string') {
+          bValue = bValue.toLowerCase();
+        }
+
         if (pagination.sort.order === 'ASC') {
-          return a[pagination.sort.by] > b[pagination.sort.by] ? 1 : -1;
+          return aValue > bValue ? 1 : -1;
         } else {
-          return a[pagination.sort.by] < b[pagination.sort.by] ? 1 : -1;
+          return aValue < bValue ? 1 : -1;
         }
       });
     }
