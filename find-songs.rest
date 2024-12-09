@@ -1,0 +1,9 @@
+GET http://127.0.0.1:3000/songs?limit=10&lastKey=203d8e5f-77c2-448b-b055-7753e3800a69&sortBy=year&sortOrder=ASC&title=The 1
+
+###
+
+GET http://127.0.0.1:3000/songs?sortBy=year&sortOrder=ASC
+
+###
+
+GET http://127.0.0.1:3000/songs?sortBy=year&sortOrder=DESC
