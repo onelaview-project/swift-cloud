@@ -4,11 +4,8 @@ import { Song } from '../../song.entity';
 import { UUID } from 'src/core/types/uuid';
 
 export interface FindSongsFilter {
-  title?: string;
-  artist?: string;
-  writer?: string;
-  album?: string;
-  year?: number;
+  searchFields?: ('title' | 'artist' | 'writer' | 'album' | 'year')[];
+  searchTerm?: string;
 }
 
 export interface Pagination {

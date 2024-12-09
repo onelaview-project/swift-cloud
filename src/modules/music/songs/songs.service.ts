@@ -1,4 +1,3 @@
-import { v4 as uuidv4 } from 'uuid';
 import { Injectable } from '@nestjs/common';
 import { PaginationRequest } from 'src/core/types/pagination-request';
 import { PaginationResponse } from 'src/core/types/pagination-response';
@@ -10,16 +9,13 @@ import {
 } from './repositories/interfaces/songs-repository.interface';
 import { UUID } from 'src/core/types/uuid';
 
-interface FindSongsRequest
+export interface FindSongsRequest
   extends PaginationRequest<UUID, 'title' | 'artist' | 'album' | 'year'> {
-  title?: string;
-  artist?: string;
-  writer?: string;
-  album?: string;
-  year?: number;
+  searchFields?: ('title' | 'artist' | 'writer' | 'album' | 'year')[];
+  searchTerm?: string;
 }
 
-interface FindSongsResponse extends PaginationResponse {
+export interface FindSongsResponse extends PaginationResponse {
   songs: Song[];
 }
 
@@ -39,11 +35,8 @@ export class SongsService {
     }
 
     const filter: FindSongsFilter = {
-      title: request.title,
-      artist: request.artist,
-      writer: request.writer,
-      album: request.album,
-      year: request.year,
+      searchFields: request.searchFields,
+      searchTerm: request.searchTerm,
     };
     const pagination: Pagination = {
       limit: request.limit || 10,
@@ -60,8 +53,9 @@ export class SongsService {
     const result = await this.songsRepository.findSongs(filter, pagination);
 
     return {
-      lastKey: result.lastKey,
       total: result.total,
+      limit: result.limit,
+      lastKey: result.lastKey,
       songs: result.songs,
     };
   }

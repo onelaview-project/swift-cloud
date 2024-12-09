@@ -1,26 +1,54 @@
-import { Controller, Get, Query } from '@nestjs/common';
-import { SongsService } from './songs.service';
-import { FindSongsRequestDto } from './find-songs-request.dto';
+import {
+  Controller,
+  DefaultValuePipe,
+  Get,
+  ParseArrayPipe,
+  Query,
+} from '@nestjs/common';
+import { FindSongsRequest, SongsService } from './songs.service';
+import { SortOrder } from 'src/core/types/sort-order';
 
 @Controller('/songs')
 export class SongsController {
   constructor(private readonly songsService: SongsService) {}
 
   @Get()
-  findSongs(@Query() findSongsRequestDto: FindSongsRequestDto): any {
-    console.log('SongsController.findSongs', { findSongsRequestDto });
-    return this.songsService.findSongs({
-      title: findSongsRequestDto.title,
-      artist: findSongsRequestDto.artist,
-      writer: findSongsRequestDto.writer,
-      album: findSongsRequestDto.album,
-      year: findSongsRequestDto.year,
-      limit: findSongsRequestDto.limit,
-      lastKey: findSongsRequestDto.lastKey,
-      sort: {
-        by: findSongsRequestDto.sortBy,
-        order: findSongsRequestDto.sortOrder,
-      },
+  findSongs(
+    @Query('limit', new DefaultValuePipe(10)) limit: number,
+    @Query('sortOrder', new DefaultValuePipe(SortOrder.ASC))
+    sortOrder: SortOrder,
+    @Query('sortBy') sortBy?: 'title' | 'artist' | 'album' | 'year',
+    @Query('lastKey') lastKey?: string,
+    @Query(
+      'searchFields',
+      new ParseArrayPipe({ items: String, separator: ',', optional: true }),
+    )
+    searchFields?: ('title' | 'artist' | 'writer' | 'album' | 'year')[],
+    @Query('searchTerm') searchTerm?: string,
+  ): any {
+    console.log('SongsController.findSongs', {
+      limit,
+      lastKey,
+      sortBy,
+      sortOrder,
+      searchFields,
+      searchTerm,
     });
+
+    const request: FindSongsRequest = {
+      searchFields: searchFields,
+      searchTerm: searchTerm,
+      limit: limit,
+      lastKey: lastKey,
+    };
+
+    if (sortBy) {
+      request.sort = {
+        by: sortBy,
+        order: sortOrder,
+      };
+    }
+
+    return this.songsService.findSongs(request);
   }
 }

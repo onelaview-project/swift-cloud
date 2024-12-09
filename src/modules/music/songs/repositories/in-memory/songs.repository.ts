@@ -6,6 +6,7 @@ import {
   ISongsRepository,
   Pagination,
 } from '../interfaces/songs-repository.interface';
+import { Song } from '../../song.entity';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository {
@@ -15,10 +16,10 @@ export class SongsRepository implements ISongsRepository {
     filter: FindSongsFilter,
     pagination: Pagination,
   ): Promise<FindSongsResponse> {
-    let sortedSongs = this.songsDatabase.songs;
+    let sortedAndFilteredSongs: Song[];
 
     if (pagination.sort) {
-      sortedSongs = sortedSongs.slice().sort((a, b) => {
+      sortedAndFilteredSongs = this.songsDatabase.songs.slice().sort((a, b) => {
         let aValue = a[pagination.sort.by];
         if (typeof aValue === 'string') {
           aValue = aValue.toLowerCase();
@@ -35,12 +36,81 @@ export class SongsRepository implements ISongsRepository {
           return aValue < bValue ? 1 : -1;
         }
       });
+    } else {
+      sortedAndFilteredSongs = this.songsDatabase.songs.slice();
+    }
+
+    if (filter.searchFields?.length > 0 && filter.searchTerm) {
+      for (let i = sortedAndFilteredSongs.length - 1; i >= 0; i--) {
+        const song = sortedAndFilteredSongs[i];
+        const lowerCaseSearchTerm = filter.searchTerm.toLowerCase();
+
+        for (const searchField of filter.searchFields) {
+          if (Array.isArray(song[searchField])) {
+            if (
+              song[searchField].find((value: string) =>
+                value.toLowerCase().includes(lowerCaseSearchTerm),
+              )
+            ) {
+              break;
+            }
+          } else {
+            if (
+              String(song[searchField])
+                .toLowerCase()
+                .includes(lowerCaseSearchTerm)
+            ) {
+              break;
+            }
+          }
+
+          if (
+            searchField === filter.searchFields[filter.searchFields.length - 1]
+          ) {
+            sortedAndFilteredSongs.splice(i, 1);
+          }
+        }
+      }
+    }
+
+    if (sortedAndFilteredSongs.length === 0) {
+      return {
+        total: 0,
+        limit: pagination.limit,
+        lastKey: null,
+        songs: [],
+      };
+    }
+
+    if (pagination.lastKey) {
+      const lastKeyIndex = sortedAndFilteredSongs.findIndex(
+        (song) => song.id === pagination.lastKey,
+      );
+
+      if (lastKeyIndex === -1) {
+        throw new Error('Invalid lastKey');
+      }
+
+      sortedAndFilteredSongs = sortedAndFilteredSongs.slice(lastKeyIndex + 1);
+    }
+
+    const paginatedResultSongs = sortedAndFilteredSongs.slice(
+      0,
+      pagination.limit,
+    );
+    let lastKey: string | null = null;
+    if (
+      paginatedResultSongs[paginatedResultSongs.length - 1].id !==
+      sortedAndFilteredSongs[sortedAndFilteredSongs.length - 1].id
+    ) {
+      lastKey = paginatedResultSongs[paginatedResultSongs.length - 1].id;
     }
 
     return {
-      lastKey: 'lastKey',
-      total: 100,
-      songs: sortedSongs,
+      total: sortedAndFilteredSongs.length,
+      limit: pagination.limit,
+      lastKey: lastKey,
+      songs: paginatedResultSongs,
     };
   }
 }
