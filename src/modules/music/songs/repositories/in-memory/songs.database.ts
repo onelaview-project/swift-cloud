@@ -3,8 +3,10 @@ import * as fs from 'fs';
 import * as csv from 'csv-parser';
 import { Song } from '../../song.entity';
 import { OnModuleInit } from '@nestjs/common';
+import { UUID } from 'src/core/types/uuid';
 
 interface SongCsvRow {
+  Id: UUID;
   Song: string;
   Artist: string;
   Writer: string;
@@ -23,7 +25,7 @@ export class SongsDatabase implements OnModuleInit {
       .pipe(csv())
       .on('data', (row: SongCsvRow) => {
         this.#songs.push({
-          id: uuidv4(),
+          id: row.Id,
           title: row.Song,
           artist: row.Artist,
           writers: row.Writer.split('\n'),
