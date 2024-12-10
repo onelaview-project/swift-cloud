@@ -6,6 +6,10 @@ import { SongsDatabase } from './songs/repositories/in-memory/songs.database';
 import { ArtistsController } from './artists/artists.controller';
 import { WritersController } from './writers/writers.controller';
 import { YearsController } from './years/years.controller';
+import { MonthlyPeriodStatisticsDatabase } from './analytics/repositories/in-memory/monthly-period-statistics.database';
+import { AnalyticsRepository } from './analytics/repositories/in-memory/analytics.repository';
+import { AnalyticsService } from './analytics/analytics.service';
+import { AnalyticsController } from './analytics/analytics.controller';
 
 @Module({
   imports: [],
@@ -14,7 +18,15 @@ import { YearsController } from './years/years.controller';
     ArtistsController,
     WritersController,
     YearsController,
+    AnalyticsController,
   ],
-  providers: [SongsService, SongsRepository, SongsDatabase],
+  providers: [
+    SongsService,
+    AnalyticsService,
+    SongsRepository,
+    AnalyticsRepository,
+    SongsDatabase,
+    MonthlyPeriodStatisticsDatabase,
+  ],
 })
 export class MusicModule {}

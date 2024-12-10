@@ -12,6 +12,7 @@ import { LastKey } from 'src/core/types/last-key';
 import {
   FindSongsByArtistAndAlbumRequest,
   FindSongsByArtistRequest,
+  FindSongsResponse,
   SongsService,
 } from '../songs/songs.service';
 
@@ -37,7 +38,7 @@ export class ArtistsController {
     )
     searchFields?: ('title' | 'writers' | 'album' | 'year')[],
     @Query('searchTerm') searchTerm?: string,
-  ): any {
+  ): Promise<FindSongsResponse> {
     console.log('ArtistsController.findSongsByArtist', {
       artist,
       limit,
@@ -80,7 +81,7 @@ export class ArtistsController {
     )
     searchFields?: ('title' | 'writers' | 'year')[],
     @Query('searchTerm') searchTerm?: string,
-  ): any {
+  ): Promise<FindSongsResponse> {
     console.log('ArtistsController.findSongsByArtistAndAlbum', {
       artist,
       album,

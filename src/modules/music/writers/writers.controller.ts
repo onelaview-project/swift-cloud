@@ -9,7 +9,11 @@ import {
 } from '@nestjs/common';
 import { SortOrder } from 'src/core/types/sort-order';
 import { LastKey } from 'src/core/types/last-key';
-import { FindSongsByWriterRequest, SongsService } from '../songs/songs.service';
+import {
+  FindSongsByWriterRequest,
+  FindSongsResponse,
+  SongsService,
+} from '../songs/songs.service';
 
 @Controller('/writers')
 export class WritersController {
@@ -33,7 +37,7 @@ export class WritersController {
     )
     searchFields?: ('title' | 'artist' | 'album' | 'year')[],
     @Query('searchTerm') searchTerm?: string,
-  ): any {
+  ): Promise<FindSongsResponse> {
     console.log('WritersController.findSongsByWriter', {
       writer,
       limit,

@@ -6,7 +6,11 @@ import {
   ParseEnumPipe,
   Query,
 } from '@nestjs/common';
-import { FindSongsRequest, SongsService } from './songs.service';
+import {
+  FindSongsRequest,
+  FindSongsResponse,
+  SongsService,
+} from './songs.service';
 import { SortOrder } from 'src/core/types/sort-order';
 import { LastKey } from 'src/core/types/last-key';
 
@@ -31,7 +35,7 @@ export class SongsController {
     )
     searchFields?: ('title' | 'artist' | 'writers' | 'album' | 'year')[],
     @Query('searchTerm') searchTerm?: string,
-  ): any {
+  ): Promise<FindSongsResponse> {
     console.log('SongsController.findSongs', {
       limit,
       lastKey,

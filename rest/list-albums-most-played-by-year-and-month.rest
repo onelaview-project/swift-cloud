@@ -1,0 +1,2 @@
+### All parameters
+GET http://127.0.0.1:3000/analytics/mostPlayedByMonthPeriod/albums?from=2013-02&to=2020-09

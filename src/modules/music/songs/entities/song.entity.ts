@@ -1,13 +1,13 @@
 import { UUID } from 'src/core/types/uuid';
 
-export class Song {
+type MonthlyStatisticKey = '2024-06' | '2024-07' | '2024-08';
+
+export interface Song {
   id: UUID;
   title: string;
   artist: string;
   writers: string[];
   album: string;
   year: number;
-  monthlyPlayCounts: {
-    [key: string]: number;
-  };
+  monthlyPlayCounts: Record<MonthlyStatisticKey, number>;
 }

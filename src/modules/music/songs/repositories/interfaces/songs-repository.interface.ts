@@ -1,6 +1,6 @@
 import { PaginationResponse } from 'src/core/types/pagination-response';
 import { SortOrder } from 'src/core/types/sort-order';
-import { Song } from '../../song.entity';
+import { Song } from '../../entities/song.entity';
 import { UUID } from 'src/core/types/uuid';
 
 export interface FindSongsFilter {
@@ -40,6 +40,8 @@ export interface FindSongsResponse extends PaginationResponse {
 }
 
 export interface ISongsRepository {
+  getSongById(id: UUID): Promise<Song | undefined>;
+
   findSongs(
     filter: FindSongsFilter,
     pagination: Pagination,

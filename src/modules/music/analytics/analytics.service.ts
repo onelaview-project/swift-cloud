@@ -1,0 +1,40 @@
+import { Injectable } from '@nestjs/common';
+import { AnalyticsRepository } from './repositories/in-memory/analytics.repository';
+import { SongsService } from '../songs/songs.service';
+import { Song } from '../songs/entities/song.entity';
+
+export type ListMostPlayedSongsByMonthPeriodResponse = {
+  song: Song;
+  playCount: number;
+}[];
+
+@Injectable()
+export class AnalyticsService {
+  constructor(
+    private readonly analyticsRepository: AnalyticsRepository,
+    private readonly songsService: SongsService,
+  ) {}
+
+  async listMostPlayedSongsByMonthPeriod(
+    from: Date,
+    to: Date,
+  ): Promise<ListMostPlayedSongsByMonthPeriodResponse> {
+    const mostPlayedStat =
+      await this.analyticsRepository.listMostPlayedSongIdsByMonthPeriod(
+        from,
+        to,
+      );
+
+    const result = await Promise.all(
+      mostPlayedStat.map(async (stat) => {
+        const song = await this.songsService.getSongById(stat.songId);
+        return {
+          song,
+          playCount: stat.value,
+        };
+      }),
+    );
+
+    return result;
+  }
+}

@@ -1,8 +1,9 @@
 import * as fs from 'fs';
 import * as csv from 'csv-parser';
-import { Song } from '../../song.entity';
-import { OnModuleInit } from '@nestjs/common';
+import { Song } from '../../entities/song.entity';
+import { Injectable, OnModuleInit } from '@nestjs/common';
 import { UUID } from 'src/core/types/uuid';
+import { MonthlyPeriodStatisticsDatabase } from '../../../analytics/repositories/in-memory/monthly-period-statistics.database';
 
 interface SongCsvRow {
   Id: UUID;
@@ -16,14 +17,20 @@ interface SongCsvRow {
   'Plays - August': string;
 }
 
+@Injectable()
 export class SongsDatabase implements OnModuleInit {
   #songs: Song[] = [];
+  #songsById: Record<UUID, Song> = {};
+
+  constructor(
+    private readonly monthlyPeriodSongsStatisticsDatabase: MonthlyPeriodStatisticsDatabase,
+  ) {}
 
   #loadDataFromCsv() {
     fs.createReadStream('SwiftCloud - Sheet1.csv')
       .pipe(csv())
       .on('data', (row: SongCsvRow) => {
-        this.#songs.push({
+        const song: Song = {
           id: row.Id,
           title: row.Song,
           artist: row.Artist.replace(/\n/g, ' '),
@@ -35,16 +42,27 @@ export class SongsDatabase implements OnModuleInit {
             '2024-07': parseInt(row['Plays - July']),
             '2024-08': parseInt(row['Plays - August']),
           },
-        });
+        };
+        this.#songs.push(song);
+        this.#songsById[song.id] = song;
+        this.monthlyPeriodSongsStatisticsDatabase.ingestSongAndCalculateStatistics(
+          song,
+        );
       })
       .on('end', () => {
-        console.log('SongsDatabase: Load songs from CSV file successfully');
+        console.log('SongsDatabase: Loaded songs from CSV file successfully');
         // console.debug(this.#songs);
+
+        this.monthlyPeriodSongsStatisticsDatabase.finalizeStatistics();
       });
   }
 
   get songs(): Song[] {
     return this.#songs;
+  }
+
+  get songsById(): Record<UUID, Song> {
+    return this.#songsById;
   }
 
   onModuleInit() {

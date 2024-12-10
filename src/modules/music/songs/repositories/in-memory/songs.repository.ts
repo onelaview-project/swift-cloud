@@ -10,9 +10,10 @@ import {
   ISongsRepository,
   Pagination,
 } from '../interfaces/songs-repository.interface';
-import { Song } from '../../song.entity';
+import { Song } from '../../entities/song.entity';
 import { SortOrder } from 'src/core/types/sort-order';
 import { LastKey } from 'src/core/types/last-key';
+import { UUID } from 'src/core/types/uuid';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository {
@@ -150,6 +151,10 @@ export class SongsRepository implements ISongsRepository {
       lastKey,
       songs: paginatedResultSongs,
     };
+  }
+
+  async getSongById(id: UUID): Promise<Song | undefined> {
+    return this.songsDatabase.songsById[id];
   }
 
   async findSongs(
