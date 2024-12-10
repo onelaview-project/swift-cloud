@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { SongsDatabase } from './songs.database';
 import {
+  FindSongsByArtistAndAlbumFilter,
   FindSongsByArtistFilter,
   FindSongsFilter,
   FindSongsResponse,
@@ -170,28 +171,16 @@ export class SongsRepository implements ISongsRepository {
     return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
   }
 
+  async findSongsByArtistAndAlbum(
+    artist: string,
+    album: string,
+    filter: FindSongsByArtistAndAlbumFilter,
+    pagination: Pagination,
+  ): Promise<FindSongsResponse> {
+    const sortedAndFilteredSongs = this.songsDatabase.songs.filter(
+      (song) => song.artist === artist && song.album === album,
     );
 
-    if (sortedAndFilteredSongs.length === 0) {
-      return {
-        total: 0,
-        limit: pagination.limit,
-        lastKey: null,
-        songs: [],
-      };
-    }
-
-    const [paginatedResultSongs, total, lastKey] = this.#paginateSongs(
-      sortedAndFilteredSongs,
-      pagination.limit,
-      pagination.lastKey,
-    );
-
-    return {
-      total,
-      limit: pagination.limit,
-      lastKey,
-      songs: paginatedResultSongs,
-    };
+    return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
   }
 }

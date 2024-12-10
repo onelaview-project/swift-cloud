@@ -9,7 +9,11 @@ import {
 } from '@nestjs/common';
 import { SortOrder } from 'src/core/types/sort-order';
 import { LastKey } from 'src/core/types/last-key';
-import { FindSongsByArtistRequest, SongsService } from '../songs/songs.service';
+import {
+  FindSongsByArtistAndAlbumRequest,
+  FindSongsByArtistRequest,
+  SongsService,
+} from '../songs/songs.service';
 
 @Controller('/artists')
 export class ArtistsController {
@@ -55,5 +59,50 @@ export class ArtistsController {
     };
 
     return this.songsService.findSongsByArtist(request);
+  }
+
+  @Get('/:artist/albums/:album/songs')
+  findSongsByArtistAndAlbum(
+    @Param('artist') artist: string,
+    @Param('album') album: string,
+    @Query('limit', new DefaultValuePipe(10)) limit: number,
+    @Query(
+      'sortOrder',
+      new DefaultValuePipe(SortOrder.ASC),
+      new ParseEnumPipe(SortOrder),
+    )
+    sortOrder: SortOrder,
+    @Query('sortBy') sortBy?: 'title' | 'year',
+    @Query('lastKey') lastKey?: LastKey,
+    @Query(
+      'searchFields',
+      new ParseArrayPipe({ items: String, separator: ',', optional: true }),
+    )
+    searchFields?: ('title' | 'writers' | 'year')[],
+    @Query('searchTerm') searchTerm?: string,
+  ): any {
+    console.log('ArtistsController.findSongsByArtistAndAlbum', {
+      artist,
+      album,
+      limit,
+      lastKey,
+      sortBy,
+      sortOrder,
+      searchFields,
+      searchTerm,
+    });
+
+    const request: FindSongsByArtistAndAlbumRequest = {
+      artist,
+      album,
+      searchFields: searchFields,
+      searchTerm: searchTerm,
+      limit: limit,
+      lastKey: lastKey,
+      sortBy: sortBy,
+      sortOrder: sortOrder,
+    };
+
+    return this.songsService.findSongsByArtistAndAlbum(request);
   }
 }
