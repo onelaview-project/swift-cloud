@@ -5,10 +5,16 @@ import { SongsRepository } from './songs/repositories/in-memory/songs.repository
 import { SongsDatabase } from './songs/repositories/in-memory/songs.database';
 import { ArtistsController } from './artists/artists.controller';
 import { WritersController } from './writers/writers.controller';
+import { YearsController } from './years/years.controller';
 
 @Module({
   imports: [],
-  controllers: [SongsController, ArtistsController, WritersController],
+  controllers: [
+    SongsController,
+    ArtistsController,
+    WritersController,
+    YearsController,
+  ],
   providers: [SongsService, SongsRepository, SongsDatabase],
 })
 export class MusicModule {}

@@ -7,6 +7,7 @@ import {
   FindSongsByArtistAndAlbumFilter,
   FindSongsByArtistFilter,
   FindSongsByWriterFilter,
+  FindSongsByYearFilter,
   FindSongsFilter,
   Pagination,
 } from './repositories/interfaces/songs-repository.interface';
@@ -37,6 +38,13 @@ export interface FindSongsByWriterRequest
   extends PaginationRequest<UUID, 'title' | 'artist' | 'album' | 'year'> {
   writer: string;
   searchFields?: ('title' | 'artist' | 'album' | 'year')[];
+  searchTerm?: string;
+}
+
+export interface FindSongsByYearRequest
+  extends PaginationRequest<UUID, 'title' | 'artist' | 'album'> {
+  year: number;
+  searchFields?: ('title' | 'artist' | 'album')[];
   searchTerm?: string;
 }
 
@@ -180,6 +188,43 @@ export class SongsService {
 
     const result = await this.songsRepository.findSongsByWriter(
       request.writer,
+      filter,
+      pagination,
+    );
+
+    return {
+      total: result.total,
+      limit: result.limit,
+      lastKey: result.lastKey,
+      songs: result.songs,
+    };
+  }
+
+  async findSongsByYear(
+    request: FindSongsByYearRequest,
+  ): Promise<FindSongsResponse> {
+    if (
+      request.sortBy &&
+      request.sortBy !== 'title' &&
+      request.sortBy !== 'artist' &&
+      request.sortBy !== 'album'
+    ) {
+      throw new Error('Invalid sortBy');
+    }
+
+    const filter: FindSongsByYearFilter = {
+      searchFields: request.searchFields,
+      searchTerm: request.searchTerm,
+    };
+    const pagination: Pagination = {
+      limit: request.limit || 10,
+      lastKey: request.lastKey,
+      sortBy: request.sortBy,
+      sortOrder: request.sortOrder,
+    };
+
+    const result = await this.songsRepository.findSongsByYear(
+      request.year,
       filter,
       pagination,
     );

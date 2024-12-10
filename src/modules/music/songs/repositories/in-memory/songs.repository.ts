@@ -4,6 +4,7 @@ import {
   FindSongsByArtistAndAlbumFilter,
   FindSongsByArtistFilter,
   FindSongsByWriterFilter,
+  FindSongsByYearFilter,
   FindSongsFilter,
   FindSongsResponse,
   ISongsRepository,
@@ -192,6 +193,18 @@ export class SongsRepository implements ISongsRepository {
   ): Promise<FindSongsResponse> {
     const sortedAndFilteredSongs = this.songsDatabase.songs.filter((song) =>
       song.writers.includes(writer),
+    );
+
+    return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
+  }
+
+  async findSongsByYear(
+    year: number,
+    filter: FindSongsByYearFilter,
+    pagination: Pagination,
+  ): Promise<FindSongsResponse> {
+    const sortedAndFilteredSongs = this.songsDatabase.songs.filter(
+      (song) => song.year === year,
     );
 
     return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
