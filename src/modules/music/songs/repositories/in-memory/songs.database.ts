@@ -27,7 +27,7 @@ export class SongsDatabase implements OnModuleInit {
         this.#songs.push({
           id: row.Id,
           title: row.Song,
-          artist: row.Artist,
+          artist: row.Artist.replace(/\n/g, ' '),
           writers: row.Writer.split('\n'),
           album: row.Album,
           year: parseInt(row.Year),
@@ -39,8 +39,8 @@ export class SongsDatabase implements OnModuleInit {
         });
       })
       .on('end', () => {
-        console.log('Load songs from CSV file successfully');
-        // console.log(this.#songs);
+        console.log('SongsDatabase: Load songs from CSV file successfully');
+        // console.debug(this.#songs);
       });
   }
 
