@@ -149,4 +149,48 @@ export class SongsRepository implements ISongsRepository {
       songs: paginatedResultSongs,
     };
   }
+
+  async findSongsByArtist(
+    artist: string,
+    filter: FindSongsByArtistFilter,
+    pagination: Pagination,
+  ): Promise<FindSongsResponse> {
+    const sortedAndFilteredSongs = this.songsDatabase.songs.filter(
+      (song) => song.artist === artist,
+    );
+
+    this.#sortSongsInPlace(
+      sortedAndFilteredSongs,
+      pagination.sortOrder,
+      pagination.sortBy,
+    );
+
+    this.#filterSongsInPlace(
+      sortedAndFilteredSongs,
+      filter.searchFields,
+      filter.searchTerm,
+    );
+
+    if (sortedAndFilteredSongs.length === 0) {
+      return {
+        total: 0,
+        limit: pagination.limit,
+        lastKey: null,
+        songs: [],
+      };
+    }
+
+    const [paginatedResultSongs, total, lastKey] = this.#paginateSongs(
+      sortedAndFilteredSongs,
+      pagination.limit,
+      pagination.lastKey,
+    );
+
+    return {
+      total,
+      limit: pagination.limit,
+      lastKey,
+      songs: paginatedResultSongs,
+    };
+  }
 }
