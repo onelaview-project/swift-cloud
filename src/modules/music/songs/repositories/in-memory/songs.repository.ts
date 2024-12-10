@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { SongsDatabase } from './songs.database';
 import {
+  FindSongsByArtistFilter,
   FindSongsFilter,
   FindSongsResponse,
   ISongsRepository,
@@ -8,26 +9,27 @@ import {
 } from '../interfaces/songs-repository.interface';
 import { Song } from '../../song.entity';
 import { SortOrder } from 'src/core/types/sort-order';
+import { LastKey } from 'src/core/types/last-key';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository {
   constructor(private readonly songsDatabase: SongsDatabase) {}
 
-  async findSongs(
-    filter: FindSongsFilter,
-    pagination: Pagination,
-  ): Promise<FindSongsResponse> {
-    let sortedAndFilteredSongs: Song[];
-
-    const sortOrder = pagination.sortOrder ?? SortOrder.ASC;
-    if (pagination.sortBy) {
-      sortedAndFilteredSongs = this.songsDatabase.songs.slice().sort((a, b) => {
-        let aValue = a[pagination.sortBy];
+  #sortSongsInPlace(
+    songs: Song[],
+    sortOrder: SortOrder = SortOrder.ASC,
+    sortBy?: string,
+  ): void {
+    if (!sortBy && sortOrder === SortOrder.DESC) {
+      songs.reverse();
+    } else if (sortBy) {
+      songs.sort((a, b) => {
+        let aValue = a[sortBy];
         if (typeof aValue === 'string') {
           aValue = aValue.toLowerCase();
         }
 
-        let bValue = b[pagination.sortBy];
+        let bValue = b[sortBy];
         if (typeof bValue === 'string') {
           bValue = bValue.toLowerCase();
         }
@@ -38,45 +40,92 @@ export class SongsRepository implements ISongsRepository {
           return aValue < bValue ? 1 : -1;
         }
       });
-    } else {
-      sortedAndFilteredSongs = this.songsDatabase.songs.slice();
-      if (sortOrder === SortOrder.DESC) {
-        sortedAndFilteredSongs.reverse();
-      }
+    }
+  }
+
+  #filterSongsInPlace(
+    songs: Song[],
+    searchFields: string[],
+    searchTerm: string,
+  ): void {
+    if (searchFields?.length === 0 || !searchTerm) {
+      return;
     }
 
-    if (filter.searchFields?.length > 0 && filter.searchTerm) {
-      for (let i = sortedAndFilteredSongs.length - 1; i >= 0; i--) {
-        const song = sortedAndFilteredSongs[i];
-        const lowerCaseSearchTerm = filter.searchTerm.toLowerCase();
+    for (let i = songs.length - 1; i >= 0; i--) {
+      const song = songs[i];
+      const lowerCaseSearchTerm = searchTerm.toLowerCase();
 
-        for (const searchField of filter.searchFields) {
-          if (Array.isArray(song[searchField])) {
-            if (
-              song[searchField].find((value: string) =>
-                value.toLowerCase().includes(lowerCaseSearchTerm),
-              )
-            ) {
-              break;
-            }
-          } else {
-            if (
-              String(song[searchField])
-                .toLowerCase()
-                .includes(lowerCaseSearchTerm)
-            ) {
-              break;
-            }
-          }
-
+      for (const searchField of searchFields) {
+        if (Array.isArray(song[searchField])) {
           if (
-            searchField === filter.searchFields[filter.searchFields.length - 1]
+            song[searchField].find((value: string) =>
+              value.toLowerCase().includes(lowerCaseSearchTerm),
+            )
           ) {
-            sortedAndFilteredSongs.splice(i, 1);
+            break;
           }
+        } else {
+          if (
+            String(song[searchField])
+              .toLowerCase()
+              .includes(lowerCaseSearchTerm)
+          ) {
+            break;
+          }
+        }
+
+        if (searchField === searchFields[searchFields.length - 1]) {
+          songs.splice(i, 1);
         }
       }
     }
+  }
+
+  #paginateSongs(
+    songs: Song[],
+    limit: number,
+    lastKey?: LastKey | null,
+  ): [Song[], number, LastKey | null] {
+    if (lastKey) {
+      const lastKeyIndex = songs.findIndex((song) => song.id === lastKey);
+
+      if (lastKeyIndex === -1) {
+        throw new Error('Invalid lastKey');
+      }
+
+      songs = songs.slice(lastKeyIndex + 1);
+    }
+
+    const paginatedResultSongs = songs.slice(0, limit);
+    lastKey = null;
+    if (
+      paginatedResultSongs[paginatedResultSongs.length - 1].id !==
+      songs[songs.length - 1].id
+    ) {
+      lastKey = paginatedResultSongs[paginatedResultSongs.length - 1].id;
+    }
+
+    return [paginatedResultSongs, songs.length, lastKey];
+  }
+
+  async findSongs(
+    filter: FindSongsFilter,
+    pagination: Pagination,
+  ): Promise<FindSongsResponse> {
+    const sortedAndFilteredSongs = this.songsDatabase.songs.slice();
+
+    this.#sortSongsInPlace(
+      sortedAndFilteredSongs,
+      pagination.sortOrder,
+      pagination.sortBy,
+    );
+
+    this.#filterSongsInPlace(
+      sortedAndFilteredSongs,
+      filter.searchFields,
+      filter.searchTerm,
+    );
 
     if (sortedAndFilteredSongs.length === 0) {
       return {
@@ -87,34 +136,16 @@ export class SongsRepository implements ISongsRepository {
       };
     }
 
-    if (pagination.lastKey) {
-      const lastKeyIndex = sortedAndFilteredSongs.findIndex(
-        (song) => song.id === pagination.lastKey,
-      );
-
-      if (lastKeyIndex === -1) {
-        throw new Error('Invalid lastKey');
-      }
-
-      sortedAndFilteredSongs = sortedAndFilteredSongs.slice(lastKeyIndex + 1);
-    }
-
-    const paginatedResultSongs = sortedAndFilteredSongs.slice(
-      0,
+    const [paginatedResultSongs, total, lastKey] = this.#paginateSongs(
+      sortedAndFilteredSongs,
       pagination.limit,
+      pagination.lastKey,
     );
-    let lastKey: string | null = null;
-    if (
-      paginatedResultSongs[paginatedResultSongs.length - 1].id !==
-      sortedAndFilteredSongs[sortedAndFilteredSongs.length - 1].id
-    ) {
-      lastKey = paginatedResultSongs[paginatedResultSongs.length - 1].id;
-    }
 
     return {
-      total: sortedAndFilteredSongs.length,
+      total,
       limit: pagination.limit,
-      lastKey: lastKey,
+      lastKey,
       songs: paginatedResultSongs,
     };
   }

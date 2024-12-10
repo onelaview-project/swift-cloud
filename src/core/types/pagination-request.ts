@@ -1,11 +1,12 @@
+import { LastKey } from './last-key';
 import { SortOrder } from './sort-order';
 
 export interface PaginationRequest<
-  LastKey extends string,
-  SortBy extends string,
+  LastKeyType extends LastKey,
+  SortByType extends string,
 > {
   limit?: number;
-  lastKey?: LastKey;
-  sortBy?: SortBy;
+  lastKey?: LastKeyType;
+  sortBy?: SortByType;
   sortOrder?: SortOrder;
 }

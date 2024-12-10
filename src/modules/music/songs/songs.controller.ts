@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { FindSongsRequest, SongsService } from './songs.service';
 import { SortOrder } from 'src/core/types/sort-order';
+import { LastKey } from 'src/core/types/last-key';
 
 @Controller('/songs')
 export class SongsController {
@@ -23,7 +24,7 @@ export class SongsController {
     )
     sortOrder: SortOrder,
     @Query('sortBy') sortBy?: 'title' | 'artist' | 'album' | 'year',
-    @Query('lastKey') lastKey?: string,
+    @Query('lastKey') lastKey?: LastKey,
     @Query(
       'searchFields',
       new ParseArrayPipe({ items: String, separator: ',', optional: true }),
