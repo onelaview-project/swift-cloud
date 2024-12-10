@@ -18,6 +18,11 @@ export interface FindSongsByArtistAndAlbumFilter {
   searchTerm?: string;
 }
 
+export interface FindSongsByWriterFilter {
+  searchFields?: ('title' | 'artist' | 'album' | 'year')[];
+  searchTerm?: string;
+}
+
 export interface Pagination {
   limit: number;
   lastKey?: UUID;
@@ -45,6 +50,12 @@ export interface ISongsRepository {
     artist: string,
     album: string,
     filter: FindSongsByArtistAndAlbumFilter,
+    pagination: Pagination,
+  ): Promise<FindSongsResponse>;
+
+  findSongsByWriter(
+    writer: string,
+    filter: FindSongsByWriterFilter,
     pagination: Pagination,
   ): Promise<FindSongsResponse>;
 }

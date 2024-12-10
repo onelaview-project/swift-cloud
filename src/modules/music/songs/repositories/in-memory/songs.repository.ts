@@ -3,6 +3,7 @@ import { SongsDatabase } from './songs.database';
 import {
   FindSongsByArtistAndAlbumFilter,
   FindSongsByArtistFilter,
+  FindSongsByWriterFilter,
   FindSongsFilter,
   FindSongsResponse,
   ISongsRepository,
@@ -179,6 +180,18 @@ export class SongsRepository implements ISongsRepository {
   ): Promise<FindSongsResponse> {
     const sortedAndFilteredSongs = this.songsDatabase.songs.filter(
       (song) => song.artist === artist && song.album === album,
+    );
+
+    return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
+  }
+
+  async findSongsByWriter(
+    writer: string,
+    filter: FindSongsByWriterFilter,
+    pagination: Pagination,
+  ): Promise<FindSongsResponse> {
+    const sortedAndFilteredSongs = this.songsDatabase.songs.filter((song) =>
+      song.writers.includes(writer),
     );
 
     return this.#findSongs(sortedAndFilteredSongs, pagination, filter);

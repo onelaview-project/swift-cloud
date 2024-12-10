@@ -1,0 +1,27 @@
+### All parameters
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=title&sortOrder=ASC&searchFields=title,artist,album,year&searchTerm=foo&limit=300&lastKey=
+
+### Sort by title ASC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=title&sortOrder=ASC
+
+### Sort by title DESC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=title&sortOrder=DESC
+
+### Sort by artist ASC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=artist&sortOrder=ASC
+
+### Sort by artist DESC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=artist&sortOrder=DESC
+
+### Sort by album ASC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=album&sortOrder=ASC
+
+### Sort by album DESC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=album&sortOrder=DESC
+
+### Sort by year ASC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=year&sortOrder=ASC
+
+### Sort by year DESC
+GET http://127.0.0.1:3000/writers/Jack Antonoff/songs?sortBy=year&sortOrder=DESC
+
