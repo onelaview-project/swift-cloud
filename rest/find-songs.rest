@@ -1,5 +1,5 @@
-###
-GET http://127.0.0.1:3000/songs?sortBy=title&searchFields=title,artist&searchTerm=ne&limit=300
+### All parameters
+GET http://127.0.0.1:3000/songs?sortBy=title&sortOrder=ASC&searchFields=title,artist,writers,album,year&searchTerm=mar&limit=300&lastKey=
 
 ### Sort by title ASC
 GET http://127.0.0.1:3000/songs?sortBy=title&sortOrder=ASC
