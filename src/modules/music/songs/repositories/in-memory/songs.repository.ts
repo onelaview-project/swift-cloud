@@ -48,7 +48,7 @@ export class SongsRepository implements ISongsRepository {
     searchFields: string[],
     searchTerm: string,
   ): void {
-    if (searchFields?.length === 0 || !searchTerm) {
+    if (!searchFields?.length || !searchTerm) {
       return;
     }
 
