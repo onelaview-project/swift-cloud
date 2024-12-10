@@ -3,6 +3,7 @@ import {
   DefaultValuePipe,
   Get,
   ParseArrayPipe,
+  ParseEnumPipe,
   Query,
 } from '@nestjs/common';
 import { FindSongsRequest, SongsService } from './songs.service';
@@ -15,7 +16,11 @@ export class SongsController {
   @Get()
   findSongs(
     @Query('limit', new DefaultValuePipe(10)) limit: number,
-    @Query('sortOrder', new DefaultValuePipe(SortOrder.ASC))
+    @Query(
+      'sortOrder',
+      new DefaultValuePipe(SortOrder.ASC),
+      new ParseEnumPipe(SortOrder),
+    )
     sortOrder: SortOrder,
     @Query('sortBy') sortBy?: 'title' | 'artist' | 'album' | 'year',
     @Query('lastKey') lastKey?: string,
@@ -23,7 +28,7 @@ export class SongsController {
       'searchFields',
       new ParseArrayPipe({ items: String, separator: ',', optional: true }),
     )
-    searchFields?: ('title' | 'artist' | 'writer' | 'album' | 'year')[],
+    searchFields?: ('title' | 'artist' | 'writers' | 'album' | 'year')[],
     @Query('searchTerm') searchTerm?: string,
   ): any {
     console.log('SongsController.findSongs', {
@@ -40,14 +45,9 @@ export class SongsController {
       searchTerm: searchTerm,
       limit: limit,
       lastKey: lastKey,
+      sortBy: sortBy,
+      sortOrder: sortOrder,
     };
-
-    if (sortBy) {
-      request.sort = {
-        by: sortBy,
-        order: sortOrder,
-      };
-    }
 
     return this.songsService.findSongs(request);
   }

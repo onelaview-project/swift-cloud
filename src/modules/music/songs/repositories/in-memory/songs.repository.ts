@@ -7,6 +7,7 @@ import {
   Pagination,
 } from '../interfaces/songs-repository.interface';
 import { Song } from '../../song.entity';
+import { SortOrder } from 'src/core/types/sort-order';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository {
@@ -18,19 +19,20 @@ export class SongsRepository implements ISongsRepository {
   ): Promise<FindSongsResponse> {
     let sortedAndFilteredSongs: Song[];
 
-    if (pagination.sort) {
+    const sortOrder = pagination.sortOrder ?? SortOrder.ASC;
+    if (pagination.sortBy) {
       sortedAndFilteredSongs = this.songsDatabase.songs.slice().sort((a, b) => {
-        let aValue = a[pagination.sort.by];
+        let aValue = a[pagination.sortBy];
         if (typeof aValue === 'string') {
           aValue = aValue.toLowerCase();
         }
 
-        let bValue = b[pagination.sort.by];
+        let bValue = b[pagination.sortBy];
         if (typeof bValue === 'string') {
           bValue = bValue.toLowerCase();
         }
 
-        if (pagination.sort.order === 'ASC') {
+        if (sortOrder === SortOrder.ASC) {
           return aValue > bValue ? 1 : -1;
         } else {
           return aValue < bValue ? 1 : -1;
@@ -38,6 +40,9 @@ export class SongsRepository implements ISongsRepository {
       });
     } else {
       sortedAndFilteredSongs = this.songsDatabase.songs.slice();
+      if (sortOrder === SortOrder.DESC) {
+        sortedAndFilteredSongs.reverse();
+      }
     }
 
     if (filter.searchFields?.length > 0 && filter.searchTerm) {

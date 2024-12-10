@@ -4,17 +4,15 @@ import { Song } from '../../song.entity';
 import { UUID } from 'src/core/types/uuid';
 
 export interface FindSongsFilter {
-  searchFields?: ('title' | 'artist' | 'writer' | 'album' | 'year')[];
+  searchFields?: ('title' | 'artist' | 'writers' | 'album' | 'year')[];
   searchTerm?: string;
 }
 
 export interface Pagination {
   limit: number;
   lastKey?: UUID;
-  sort?: {
-    by: 'title' | 'artist' | 'album' | 'year';
-    order: SortOrder;
-  };
+  sortBy?: 'title' | 'artist' | 'album' | 'year';
+  sortOrder?: SortOrder;
 }
 
 export interface FindSongsResponse extends PaginationResponse {

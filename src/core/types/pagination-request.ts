@@ -1,10 +1,11 @@
 import { SortOrder } from './sort-order';
 
-export interface PaginationRequest<T extends string, U extends string> {
+export interface PaginationRequest<
+  LastKey extends string,
+  SortBy extends string,
+> {
   limit?: number;
-  lastKey?: T;
-  sort?: {
-    by: U;
-    order: SortOrder;
-  };
+  lastKey?: LastKey;
+  sortBy?: SortBy;
+  sortOrder?: SortOrder;
 }
