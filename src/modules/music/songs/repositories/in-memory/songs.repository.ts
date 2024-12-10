@@ -109,12 +109,11 @@ export class SongsRepository implements ISongsRepository {
     return [paginatedResultSongs, songs.length, lastKey];
   }
 
-  async findSongs(
-    filter: FindSongsFilter,
+  async #findSongs(
+    sortedAndFilteredSongs: Song[],
     pagination: Pagination,
+    filter: FindSongsFilter,
   ): Promise<FindSongsResponse> {
-    const sortedAndFilteredSongs = this.songsDatabase.songs.slice();
-
     this.#sortSongsInPlace(
       sortedAndFilteredSongs,
       pagination.sortOrder,
@@ -150,6 +149,15 @@ export class SongsRepository implements ISongsRepository {
     };
   }
 
+  async findSongs(
+    filter: FindSongsFilter,
+    pagination: Pagination,
+  ): Promise<FindSongsResponse> {
+    const sortedAndFilteredSongs = this.songsDatabase.songs.slice();
+
+    return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
+  }
+
   async findSongsByArtist(
     artist: string,
     filter: FindSongsByArtistFilter,
@@ -159,16 +167,9 @@ export class SongsRepository implements ISongsRepository {
       (song) => song.artist === artist,
     );
 
-    this.#sortSongsInPlace(
-      sortedAndFilteredSongs,
-      pagination.sortOrder,
-      pagination.sortBy,
-    );
+    return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
+  }
 
-    this.#filterSongsInPlace(
-      sortedAndFilteredSongs,
-      filter.searchFields,
-      filter.searchTerm,
     );
 
     if (sortedAndFilteredSongs.length === 0) {
