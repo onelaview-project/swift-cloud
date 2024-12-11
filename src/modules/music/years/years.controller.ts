@@ -1,20 +1,10 @@
-import {
-  Controller,
-  DefaultValuePipe,
-  Get,
-  Param,
-  ParseArrayPipe,
-  ParseEnumPipe,
-  ParseIntPipe,
-  Query,
-} from '@nestjs/common';
-import { SortOrder } from 'src/core/types/sort-order';
-import { LastKey } from 'src/core/types/last-key';
+import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import {
   FindSongsByYearRequest,
   FindSongsResponse,
   SongsService,
 } from '../songs/songs.service';
+import { FindSongsByYearDto } from './dtos/find-songs-by-year.dto';
 
 @Controller('/years')
 export class YearsController {
@@ -23,40 +13,18 @@ export class YearsController {
   @Get('/:year/songs')
   findSongsByYear(
     @Param('year', new ParseIntPipe()) year: number,
-    @Query('limit', new DefaultValuePipe(10)) limit: number,
-    @Query(
-      'sortOrder',
-      new DefaultValuePipe(SortOrder.ASC),
-      new ParseEnumPipe(SortOrder),
-    )
-    sortOrder: SortOrder,
-    @Query('sortBy') sortBy?: 'title' | 'artist' | 'album',
-    @Query('lastKey') lastKey?: LastKey,
-    @Query(
-      'searchFields',
-      new ParseArrayPipe({ items: String, separator: ',', optional: true }),
-    )
-    searchFields?: ('title' | 'artist' | 'album')[],
-    @Query('searchTerm') searchTerm?: string,
+    @Query() dto: FindSongsByYearDto,
   ): Promise<FindSongsResponse> {
-    console.log('YearsController.findSongsByYear', {
-      year,
-      limit,
-      lastKey,
-      sortBy,
-      sortOrder,
-      searchFields,
-      searchTerm,
-    });
+    console.log('YearsController.findSongsByYear', { year, dto });
 
     const request: FindSongsByYearRequest = {
       year,
-      searchFields: searchFields,
-      searchTerm: searchTerm,
-      limit: limit,
-      lastKey: lastKey,
-      sortBy: sortBy,
-      sortOrder: sortOrder,
+      searchFields: dto.searchFields,
+      searchTerm: dto.searchTerm,
+      limit: dto.limit,
+      lastKey: dto.lastKey,
+      sortBy: dto.sortBy,
+      sortOrder: dto.sortOrder,
     };
 
     return this.songsService.findSongsByYear(request);

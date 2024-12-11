@@ -3,6 +3,7 @@ import {
   AnalyticsService,
   ListMostPlayedSongsByMonthPeriodResponse,
 } from './analytics.service';
+import { ListMostPlayedSongsByMonthPeriod } from './dtos/list-most-played-by-month-period.dto';
 
 @Controller('/analytics')
 export class AnalyticsController {
@@ -10,16 +11,14 @@ export class AnalyticsController {
 
   @Get('/mostPlayedByMonthPeriod/songs')
   listMostPlayedSongsByMonthPeriod(
-    @Query('from') from: string,
-    @Query('to') to: string,
+    @Query() dto: ListMostPlayedSongsByMonthPeriod,
   ): Promise<ListMostPlayedSongsByMonthPeriodResponse> {
     console.log('AnalyticsController.listMostPlayedSongsByMonthPeriod', {
-      from,
-      to,
+      dto,
     });
     return this.analyticsService.listMostPlayedSongsByMonthPeriod(
-      new Date('2024-06-01'),
-      new Date('2024-08-01'),
+      dto.from,
+      dto.to,
     );
   }
 }
