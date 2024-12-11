@@ -8,6 +8,11 @@ export type ListMostPlayedSongsByMonthPeriodResponse = {
   playCount: number;
 }[];
 
+export type ListMostPlayedAlbumsByMonthPeriodResponse = {
+  album: string;
+  playCount: number;
+}[];
+
 @Injectable()
 export class AnalyticsService {
   constructor(
@@ -36,5 +41,23 @@ export class AnalyticsService {
     );
 
     return result;
+  }
+
+  async listMostPlayedAlbumsByMonthPeriod(
+    from: Date,
+    to: Date,
+  ): Promise<ListMostPlayedAlbumsByMonthPeriodResponse> {
+    const mostPlayedStat =
+      await this.analyticsRepository.listMostPlayedAlbumsByMonthPeriod(
+        from,
+        to,
+      );
+
+    return mostPlayedStat.map((stat) => {
+      return {
+        album: stat.album,
+        playCount: stat.value,
+      };
+    });
   }
 }

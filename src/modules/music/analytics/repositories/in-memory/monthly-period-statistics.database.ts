@@ -3,6 +3,7 @@ import { SongStatisticValuePoint } from 'src/modules/music/analytics/entities/so
 import { Song } from '../../../songs/entities/song.entity';
 import { AlbumStatisticValuePoint } from 'src/modules/music/analytics/entities/album-statistic-value-point.entity';
 
+// Combination of all posible month periods
 type MonthlyPeriodStatisticKey =
   | '2024-06:2024-06'
   | '2024-06:2024-07'
@@ -17,6 +18,7 @@ interface MonthlyPeriodStatistics {
 }
 
 export class MonthlyPeriodStatisticsDatabase {
+  // Store the statistics for each month period
   #monthyPeriodStatistics: Partial<
     Record<MonthlyPeriodStatisticKey, MonthlyPeriodStatistics>
   > = {};
@@ -46,6 +48,7 @@ export class MonthlyPeriodStatisticsDatabase {
 
         const monthlyPeriodKey = `${from}:${to}` as MonthlyPeriodStatisticKey;
 
+        // Add mostPlayedSongs statistics
         if (!(monthlyPeriodKey in this.#monthyPeriodStatistics)) {
           this.#monthyPeriodStatistics[monthlyPeriodKey] = {
             mostPlayedSongs: [],
@@ -58,6 +61,21 @@ export class MonthlyPeriodStatisticsDatabase {
           songId: song.id,
           value: accumulatedPlays,
         });
+
+        // Add mostPlayedAlbums statistics
+        const album = song.album;
+        const albumIndex = stats.mostPlayedAlbums.findIndex(
+          (albumStat) => albumStat.album === album,
+        );
+
+        if (albumIndex === -1) {
+          stats.mostPlayedAlbums.push({
+            album,
+            value: accumulatedPlays,
+          });
+        } else {
+          stats.mostPlayedAlbums[albumIndex].value += accumulatedPlays;
+        }
       }
     }
   }
@@ -67,8 +85,15 @@ export class MonthlyPeriodStatisticsDatabase {
       colors: true,
       depth: null,
     };
+
+    // sort mostPlayedSongs by value
     for (const stat of Object.values(this.#monthyPeriodStatistics)) {
       stat.mostPlayedSongs.sort((a, b) => b.value - a.value);
+    }
+
+    // sort mostPlayedAlbums by value
+    for (const stat of Object.values(this.#monthyPeriodStatistics)) {
+      stat.mostPlayedAlbums.sort((a, b) => b.value - a.value);
     }
 
     console.log(

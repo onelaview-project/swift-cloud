@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { MonthlyPeriodStatisticsDatabase } from './monthly-period-statistics.database';
 import { IAnalyticsRepository } from '../interfaces/analytics-repository.interface';
 import { SongStatisticValuePoint } from '../../entities/song-statistic-value-point.entity';
+import { AlbumStatisticValuePoint } from '../../entities/album-statistic-value-point.entity';
 
 @Injectable()
 export class AnalyticsRepository implements IAnalyticsRepository {
@@ -21,6 +22,17 @@ export class AnalyticsRepository implements IAnalyticsRepository {
     return (
       this.monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
         ?.mostPlayedSongs ?? []
+    );
+  }
+
+  async listMostPlayedAlbumsByMonthPeriod(
+    from: Date,
+    to: Date,
+  ): Promise<AlbumStatisticValuePoint[]> {
+    const key = `${this.#getYearMonthStringFromDate(from)}:${this.#getYearMonthStringFromDate(to)}`;
+    return (
+      this.monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
+        ?.mostPlayedAlbums ?? []
     );
   }
 }
