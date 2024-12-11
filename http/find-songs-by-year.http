@@ -1,4 +1,7 @@
-### All parameters
+### Without any parameters
+GET {{baseUrl}}/years/2019/songs
+
+### With all parameters
 GET {{baseUrl}}/years/2019/songs?sortBy=title&sortOrder=ASC&searchFields=title,artist,album&searchTerm=foo&limit=300&lastKey=
 
 ### Sort by title ASC

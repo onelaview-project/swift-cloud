@@ -1,4 +1,7 @@
-### All parameters
+### Without any parameters
+GET {{baseUrl}}/songs
+
+### With all parameters
 GET {{baseUrl}}/songs?sortBy=title&sortOrder=ASC&searchFields=title,artist,writers,album,year&searchTerm=foo&limit=300&lastKey=
 
 ### Sort by title ASC
