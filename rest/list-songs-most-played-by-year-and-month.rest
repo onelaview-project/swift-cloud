@@ -1,2 +1,0 @@
-### All parameters
-GET http://127.0.0.1:3000/analytics/mostPlayedByMonthPeriod/songs?from=2024-06&to=2024-08

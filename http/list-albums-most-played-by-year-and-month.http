@@ -1,0 +1,2 @@
+### All parameters
+GET {{baseUrl}}/analytics/mostPlayedByMonthPeriod/albums?from=2013-02&to=2020-09

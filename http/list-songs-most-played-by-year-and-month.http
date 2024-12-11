@@ -1,0 +1,2 @@
+### All parameters
+GET {{baseUrl}}/analytics/mostPlayedByMonthPeriod/songs?from=2024-06&to=2024-08
