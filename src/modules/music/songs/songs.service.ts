@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { PaginationRequest } from 'src/core/types/pagination-request';
 import { PaginationResponse } from 'src/core/types/pagination-response';
 import { Song } from './entities/song.entity';
-import { SongsRepository } from './repositories/in-memory/songs.repository';
 import {
   FindSongsByArtistAndAlbumFilter,
   FindSongsByArtistFilter,
   FindSongsByWriterFilter,
   FindSongsByYearFilter,
   FindSongsFilter,
+  ISongsRepository,
   Pagination,
 } from './repositories/interfaces/songs-repository.interface';
 import { UUID } from 'src/core/types/uuid';
@@ -54,7 +54,10 @@ export interface FindSongsResponse extends PaginationResponse {
 
 @Injectable()
 export class SongsService {
-  constructor(private readonly songsRepository: SongsRepository) {}
+  constructor(
+    @Inject('ISongsRepository')
+    private readonly songsRepository: ISongsRepository,
+  ) {}
 
   async getSongById(id: UUID): Promise<Song | undefined> {
     return this.songsRepository.getSongById(id);

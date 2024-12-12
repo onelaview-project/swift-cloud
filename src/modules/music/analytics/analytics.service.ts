@@ -1,7 +1,7 @@
-import { Injectable } from '@nestjs/common';
-import { AnalyticsRepository } from './repositories/in-memory/analytics.repository';
+import { Inject, Injectable } from '@nestjs/common';
 import { SongsService } from '../songs/songs.service';
 import { Song } from '../songs/entities/song.entity';
+import { IAnalyticsRepository } from './repositories/interfaces/analytics-repository.interface';
 
 export type ListMostPlayedSongsByMonthPeriodResponse = {
   song: Song;
@@ -16,7 +16,8 @@ export type ListMostPlayedAlbumsByMonthPeriodResponse = {
 @Injectable()
 export class AnalyticsService {
   constructor(
-    private readonly analyticsRepository: AnalyticsRepository,
+    @Inject('IAnalyticsRepository')
+    private readonly analyticsRepository: IAnalyticsRepository,
     private readonly songsService: SongsService,
   ) {}
 
