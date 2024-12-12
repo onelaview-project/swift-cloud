@@ -24,6 +24,10 @@ export class AnalyticsService {
     from: Date,
     to: Date,
   ): Promise<ListMostPlayedSongsByMonthPeriodResponse> {
+    if (from > to) {
+      throw new Error('Invalid date range');
+    }
+
     const mostPlayedStat =
       await this.analyticsRepository.listMostPlayedSongIdsByMonthPeriod(
         from,
@@ -47,6 +51,10 @@ export class AnalyticsService {
     from: Date,
     to: Date,
   ): Promise<ListMostPlayedAlbumsByMonthPeriodResponse> {
+    if (from > to) {
+      throw new Error('Invalid date range');
+    }
+
     const mostPlayedStat =
       await this.analyticsRepository.listMostPlayedAlbumsByMonthPeriod(
         from,

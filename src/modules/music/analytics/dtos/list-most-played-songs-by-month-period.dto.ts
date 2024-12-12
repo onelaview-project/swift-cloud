@@ -1,9 +1,13 @@
 import { Type } from 'class-transformer';
 import { IsDate } from 'class-validator';
+import { IsEarlierThanOrEqual } from 'src/core/types/validators/is-earlier-than-or-equal.validator';
 
 export class ListMostPlayedSongsByMonthPeriod {
   @Type(() => Date)
   @IsDate()
+  @IsEarlierThanOrEqual('to', {
+    message: 'from must be earlier than or equal to to',
+  })
   from: Date;
 
   @Type(() => Date)
