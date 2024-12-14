@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { MonthlyPeriodStatisticsDatabase } from './monthly-period-statistics.database';
-import { IAnalyticsRepository } from '../interfaces/analytics-repository.interface';
+import { IAnalyticsRepository } from '../public-interfaces/analytics-repository.interface';
 import { SongStatisticValuePoint } from '../../entities/song-statistic-value-point.entity';
 import { AlbumStatisticValuePoint } from '../../entities/album-statistic-value-point.entity';
 

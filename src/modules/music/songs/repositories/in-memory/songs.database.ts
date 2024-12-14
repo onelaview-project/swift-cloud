@@ -2,32 +2,21 @@ import * as fs from 'fs';
 import * as csv from 'csv-parser';
 import { Song } from '../../entities/song.entity';
 import { Injectable, OnModuleInit } from '@nestjs/common';
-import { UUID } from 'src/core/types/uuid';
+import { ID } from 'src/core/types/uuid';
 import { MonthlyPeriodStatisticsDatabase } from '../../../analytics/repositories/in-memory/monthly-period-statistics.database';
-
-interface SongCsvRow {
-  Id: UUID;
-  Song: string;
-  Artist: string;
-  Writer: string;
-  Album: string;
-  Year: string;
-  'Plays - June': string;
-  'Plays - July': string;
-  'Plays - August': string;
-}
+import { SongCsvRow } from '../common/song-csv-row.interface';
 
 @Injectable()
 export class SongsDatabase implements OnModuleInit {
   #songs: Song[] = [];
-  #songsById: Record<UUID, Song> = {};
+  #songsById: Record<ID, Song> = {};
 
   constructor(
     private readonly monthlyPeriodSongsStatisticsDatabase: MonthlyPeriodStatisticsDatabase,
   ) {}
 
   #loadDataFromCsv() {
-    fs.createReadStream('SwiftCloud - Sheet1.csv')
+    fs.createReadStream('SwiftCloud - Sheet1 - v2.csv')
       .pipe(csv())
       .on('data', (row: SongCsvRow) => {
         const song: Song = {
@@ -37,11 +26,11 @@ export class SongsDatabase implements OnModuleInit {
           writers: row.Writer.split('\n'),
           album: row.Album,
           year: parseInt(row.Year),
-          monthlyPlayCounts: {
-            '2024-06': parseInt(row['Plays - June']),
-            '2024-07': parseInt(row['Plays - July']),
-            '2024-08': parseInt(row['Plays - August']),
-          },
+          monthlyPlayCounts: new Map([
+            ['2024-06', parseInt(row['Plays - June'])],
+            ['2024-07', parseInt(row['Plays - July'])],
+            ['2024-08', parseInt(row['Plays - August'])],
+          ]),
         };
         this.#songs.push(song);
         this.#songsById[song.id] = song;
@@ -50,7 +39,9 @@ export class SongsDatabase implements OnModuleInit {
         );
       })
       .on('end', () => {
-        console.log('SongsDatabase: Loaded songs from CSV file successfully');
+        console.log(
+          'in-memory/SongsDatabase: Loaded songs from CSV file successfully',
+        );
         // console.debug(this.#songs);
 
         this.monthlyPeriodSongsStatisticsDatabase.finalizeStatistics();
@@ -61,7 +52,7 @@ export class SongsDatabase implements OnModuleInit {
     return this.#songs;
   }
 
-  get songsById(): Record<UUID, Song> {
+  get songsById(): Record<ID, Song> {
     return this.#songsById;
   }
 

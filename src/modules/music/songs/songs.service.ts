@@ -10,24 +10,24 @@ import {
   FindSongsFilter,
   ISongsRepository,
   Pagination,
-} from './repositories/interfaces/songs-repository.interface';
-import { UUID } from 'src/core/types/uuid';
+} from './repositories/public-interfaces/songs-repository.interface';
+import { ID } from 'src/core/types/uuid';
 
 export interface FindSongsRequest
-  extends PaginationRequest<UUID, 'title' | 'artist' | 'album' | 'year'> {
+  extends PaginationRequest<ID, 'title' | 'artist' | 'album' | 'year'> {
   searchFields?: ('title' | 'artist' | 'writers' | 'album' | 'year')[];
   searchTerm?: string;
 }
 
 export interface FindSongsByArtistRequest
-  extends PaginationRequest<UUID, 'title' | 'album' | 'year'> {
+  extends PaginationRequest<ID, 'title' | 'album' | 'year'> {
   artist: string;
   searchFields?: ('title' | 'writers' | 'album' | 'year')[];
   searchTerm?: string;
 }
 
 export interface FindSongsByArtistAndAlbumRequest
-  extends PaginationRequest<UUID, 'title' | 'year'> {
+  extends PaginationRequest<ID, 'title' | 'year'> {
   artist: string;
   album: string;
   searchFields?: ('title' | 'writers' | 'year')[];
@@ -35,14 +35,14 @@ export interface FindSongsByArtistAndAlbumRequest
 }
 
 export interface FindSongsByWriterRequest
-  extends PaginationRequest<UUID, 'title' | 'artist' | 'album' | 'year'> {
+  extends PaginationRequest<ID, 'title' | 'artist' | 'album' | 'year'> {
   writer: string;
   searchFields?: ('title' | 'artist' | 'album' | 'year')[];
   searchTerm?: string;
 }
 
 export interface FindSongsByYearRequest
-  extends PaginationRequest<UUID, 'title' | 'artist' | 'album'> {
+  extends PaginationRequest<ID, 'title' | 'artist' | 'album'> {
   year: number;
   searchFields?: ('title' | 'artist' | 'album')[];
   searchTerm?: string;
@@ -59,7 +59,7 @@ export class SongsService {
     private readonly songsRepository: ISongsRepository,
   ) {}
 
-  async getSongById(id: UUID): Promise<Song | undefined> {
+  async getSongById(id: ID): Promise<Song | undefined> {
     return this.songsRepository.getSongById(id);
   }
 

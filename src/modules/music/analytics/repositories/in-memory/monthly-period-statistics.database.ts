@@ -30,7 +30,7 @@ export class MonthlyPeriodStatisticsDatabase {
   }
 
   ingestSongAndCalculateStatistics(song: Song) {
-    const monthlyPlayCounts = Object.entries(song.monthlyPlayCounts);
+    const monthlyPlayCounts = [...song.monthlyPlayCounts.entries()];
 
     for (
       let outerIndex = 0;
@@ -97,7 +97,7 @@ export class MonthlyPeriodStatisticsDatabase {
     }
 
     console.log(
-      'MonthlyPeriodStatisticsDatabase: Pre-calculated statistics successfully',
+      'in-memory/MonthlyPeriodStatisticsDatabase: Pre-calculated statistics successfully',
     );
     // console.debug({ '#monthyPeriodStatistics': this.#monthyPeriodStatistics });
   }

@@ -1,13 +1,11 @@
-import { UUID } from 'src/core/types/uuid';
-
-type MonthlyStatisticKey = '2024-06' | '2024-07' | '2024-08';
+import { ID } from 'src/core/types/uuid';
 
 export interface Song {
-  id: UUID;
+  id: ID;
   title: string;
   artist: string;
   writers: string[];
   album: string;
   year: number;
-  monthlyPlayCounts: Record<MonthlyStatisticKey, number>;
+  monthlyPlayCounts: Map<string, number>;
 }

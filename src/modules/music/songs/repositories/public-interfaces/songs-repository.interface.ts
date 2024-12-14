@@ -1,7 +1,7 @@
 import { PaginationResponse } from 'src/core/types/pagination-response';
 import { SortOrder } from 'src/core/types/sort-order';
 import { Song } from '../../entities/song.entity';
-import { UUID } from 'src/core/types/uuid';
+import { ID } from 'src/core/types/uuid';
 
 export interface FindSongsFilter {
   searchFields?: ('title' | 'artist' | 'writers' | 'album' | 'year')[];
@@ -30,7 +30,7 @@ export interface FindSongsByYearFilter {
 
 export interface Pagination {
   limit: number;
-  lastKey?: UUID;
+  lastKey?: ID;
   sortBy?: 'title' | 'artist' | 'album' | 'year';
   sortOrder?: SortOrder;
 }
@@ -40,7 +40,7 @@ export interface FindSongsResponse extends PaginationResponse {
 }
 
 export interface ISongsRepository {
-  getSongById(id: UUID): Promise<Song | undefined>;
+  getSongById(id: ID): Promise<Song | undefined>;
 
   findSongs(
     filter: FindSongsFilter,

@@ -10,9 +10,14 @@ import { MonthlyPeriodStatisticsDatabase } from './analytics/repositories/in-mem
 import { AnalyticsRepository as InMemAnalyticsRepository } from './analytics/repositories/in-memory/analytics.repository';
 import { AnalyticsService } from './analytics/analytics.service';
 import { AnalyticsController } from './analytics/analytics.controller';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Song, SongSchema } from './songs/repositories/mongoose/songs.schema';
+import { SongsRepository as MongooseSongsRepository } from './songs/repositories/mongoose/songs.repository';
 
 @Module({
-  imports: [],
+  imports: [
+    MongooseModule.forFeature([{ name: Song.name, schema: SongSchema }]),
+  ],
   controllers: [
     SongsController,
     ArtistsController,
@@ -25,7 +30,8 @@ import { AnalyticsController } from './analytics/analytics.controller';
     AnalyticsService,
     {
       provide: 'ISongsRepository',
-      useClass: InMemSongsRepository,
+      // useClass: InMemSongsRepository,
+      useClass: MongooseSongsRepository,
     },
     {
       provide: 'IAnalyticsRepository',

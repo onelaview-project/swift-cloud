@@ -9,11 +9,11 @@ import {
   FindSongsResponse,
   ISongsRepository,
   Pagination,
-} from '../interfaces/songs-repository.interface';
+} from '../public-interfaces/songs-repository.interface';
 import { Song } from '../../entities/song.entity';
 import { SortOrder } from 'src/core/types/sort-order';
 import { LastKey } from 'src/core/types/last-key';
-import { UUID } from 'src/core/types/uuid';
+import { ID } from 'src/core/types/uuid';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository {
@@ -90,7 +90,7 @@ export class SongsRepository implements ISongsRepository {
     songs: Song[],
     limit: number,
     lastKey?: LastKey | null,
-  ): [Song[], number, LastKey | null] {
+  ): [Song[], LastKey | null] {
     if (lastKey) {
       const lastKeyIndex = songs.findIndex((song) => song.id === lastKey);
 
@@ -110,7 +110,7 @@ export class SongsRepository implements ISongsRepository {
       lastKey = paginatedResultSongs[paginatedResultSongs.length - 1].id;
     }
 
-    return [paginatedResultSongs, songs.length, lastKey];
+    return [paginatedResultSongs, lastKey];
   }
 
   async #findSongs(
@@ -139,7 +139,8 @@ export class SongsRepository implements ISongsRepository {
       };
     }
 
-    const [paginatedResultSongs, total, lastKey] = this.#paginateSongs(
+    const total = sortedAndFilteredSongs.length;
+    const [paginatedResultSongs, lastKey] = this.#paginateSongs(
       sortedAndFilteredSongs,
       pagination.limit,
       pagination.lastKey,
@@ -153,7 +154,7 @@ export class SongsRepository implements ISongsRepository {
     };
   }
 
-  async getSongById(id: UUID): Promise<Song | undefined> {
+  async getSongById(id: ID): Promise<Song | undefined> {
     return this.songsDatabase.songsById[id];
   }
 

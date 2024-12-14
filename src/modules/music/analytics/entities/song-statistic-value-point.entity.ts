@@ -1,6 +1,6 @@
-import { UUID } from 'src/core/types/uuid';
+import { ID } from 'src/core/types/uuid';
 
 export interface SongStatisticValuePoint {
-  songId: UUID;
+  songId: ID;
   value: number;
 }
