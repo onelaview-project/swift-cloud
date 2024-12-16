@@ -21,6 +21,7 @@ export class AnalyticsController {
     return this.analyticsService.listMostPlayedSongsByMonthPeriod(
       dto.from,
       dto.to,
+      dto.limit,
     );
   }
 
@@ -34,6 +35,7 @@ export class AnalyticsController {
     return this.analyticsService.listMostPlayedAlbumsByMonthPeriod(
       dto.from,
       dto.to,
+      dto.limit,
     );
   }
 }

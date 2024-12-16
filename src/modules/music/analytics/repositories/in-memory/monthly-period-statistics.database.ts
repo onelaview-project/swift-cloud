@@ -63,13 +63,16 @@ export class MonthlyPeriodStatisticsDatabase {
         });
 
         // Add mostPlayedAlbums statistics
+        const artist = song.artist;
         const album = song.album;
         const albumIndex = stats.mostPlayedAlbums.findIndex(
-          (albumStat) => albumStat.album === album,
+          (albumStat) =>
+            albumStat.artist === artist && albumStat.album === album,
         );
 
         if (albumIndex === -1) {
           stats.mostPlayedAlbums.push({
+            artist,
             album,
             value: accumulatedPlays,
           });

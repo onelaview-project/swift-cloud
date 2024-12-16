@@ -1,14 +1,26 @@
-import { AlbumStatisticValuePoint } from '../../entities/album-statistic-value-point.entity';
-import { SongStatisticValuePoint } from '../../entities/song-statistic-value-point.entity';
+import { Song } from 'src/modules/music/songs/entities/song.entity';
+
+export type ListMostPlayedSongsByMonthPeriodResponse = {
+  song: Song;
+  playCount: number;
+}[];
+
+export type ListMostPlayedAlbumsByMonthPeriodResponse = {
+  artist: string;
+  album: string;
+  playCount: number;
+}[];
 
 export interface IAnalyticsRepository {
-  listMostPlayedSongIdsByMonthPeriod(
-    fromMonth: Date,
-    toMonth: Date,
-  ): Promise<SongStatisticValuePoint[]>;
+  listMostPlayedSongsByMonthPeriod(
+    from: Date,
+    to: Date,
+    limit: number,
+  ): Promise<ListMostPlayedSongsByMonthPeriodResponse>;
 
   listMostPlayedAlbumsByMonthPeriod(
     from: Date,
     to: Date,
-  ): Promise<AlbumStatisticValuePoint[]>;
+    limit: number,
+  ): Promise<ListMostPlayedAlbumsByMonthPeriodResponse>;
 }

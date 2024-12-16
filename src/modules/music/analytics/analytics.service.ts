@@ -9,6 +9,7 @@ export type ListMostPlayedSongsByMonthPeriodResponse = {
 }[];
 
 export type ListMostPlayedAlbumsByMonthPeriodResponse = {
+  artist: string;
   album: string;
   playCount: number;
 }[];
@@ -24,33 +25,26 @@ export class AnalyticsService {
   async listMostPlayedSongsByMonthPeriod(
     from: Date,
     to: Date,
+    limit: number = 10,
   ): Promise<ListMostPlayedSongsByMonthPeriodResponse> {
     if (from > to) {
       throw new Error('Invalid date range');
     }
 
     const mostPlayedStat =
-      await this.analyticsRepository.listMostPlayedSongIdsByMonthPeriod(
+      await this.analyticsRepository.listMostPlayedSongsByMonthPeriod(
         from,
         to,
+        limit,
       );
 
-    const result = await Promise.all(
-      mostPlayedStat.map(async (stat) => {
-        const song = await this.songsService.getSongById(stat.songId);
-        return {
-          song,
-          playCount: stat.value,
-        };
-      }),
-    );
-
-    return result;
+    return mostPlayedStat;
   }
 
   async listMostPlayedAlbumsByMonthPeriod(
     from: Date,
     to: Date,
+    limit: number = 10,
   ): Promise<ListMostPlayedAlbumsByMonthPeriodResponse> {
     if (from > to) {
       throw new Error('Invalid date range');
@@ -60,12 +54,14 @@ export class AnalyticsService {
       await this.analyticsRepository.listMostPlayedAlbumsByMonthPeriod(
         from,
         to,
+        limit,
       );
 
     return mostPlayedStat.map((stat) => {
       return {
+        artist: stat.artist,
         album: stat.album,
-        playCount: stat.value,
+        playCount: stat.playCount,
       };
     });
   }

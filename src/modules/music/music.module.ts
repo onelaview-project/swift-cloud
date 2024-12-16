@@ -13,6 +13,7 @@ import { AnalyticsController } from './analytics/analytics.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Song, SongSchema } from './songs/repositories/mongoose/songs.schema';
 import { SongsRepository as MongooseSongsRepository } from './songs/repositories/mongoose/songs.repository';
+import { AnalyticsRepository as MongooseAnalyticsRepository } from './analytics/repositories/mongoose/analytics.repository';
 
 @Module({
   imports: [
@@ -35,7 +36,8 @@ import { SongsRepository as MongooseSongsRepository } from './songs/repositories
     },
     {
       provide: 'IAnalyticsRepository',
-      useClass: InMemAnalyticsRepository,
+      // useClass: InMemAnalyticsRepository,
+      useClass: MongooseAnalyticsRepository,
     },
     SongsDatabase,
     MonthlyPeriodStatisticsDatabase,

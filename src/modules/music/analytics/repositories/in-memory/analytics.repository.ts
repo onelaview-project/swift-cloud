@@ -1,6 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { MonthlyPeriodStatisticsDatabase } from './monthly-period-statistics.database';
-import { IAnalyticsRepository } from '../public-interfaces/analytics-repository.interface';
+import {
+  IAnalyticsRepository,
+  ListMostPlayedAlbumsByMonthPeriodResponse,
+  ListMostPlayedSongsByMonthPeriodResponse,
+} from '../public-interfaces/analytics-repository.interface';
+import { SongsRepository } from 'src/modules/music/songs/repositories/in-memory/songs.repository';
 import { SongStatisticValuePoint } from '../../entities/song-statistic-value-point.entity';
 import { AlbumStatisticValuePoint } from '../../entities/album-statistic-value-point.entity';
 
@@ -8,6 +13,8 @@ import { AlbumStatisticValuePoint } from '../../entities/album-statistic-value-p
 export class AnalyticsRepository implements IAnalyticsRepository {
   constructor(
     private readonly monthlyPeriodStatisticsDatabase: MonthlyPeriodStatisticsDatabase,
+    @Inject('ISongsRepository')
+    private readonly songsRepository: SongsRepository,
   ) {}
 
   #capDate(date: Date): Date {
@@ -21,29 +28,52 @@ export class AnalyticsRepository implements IAnalyticsRepository {
     return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}`;
   }
 
-  async listMostPlayedSongIdsByMonthPeriod(
+  async listMostPlayedSongsByMonthPeriod(
     from: Date,
     to: Date,
-  ): Promise<SongStatisticValuePoint[]> {
+    limit: number = 10,
+  ): Promise<ListMostPlayedSongsByMonthPeriodResponse> {
     from = this.#capDate(from);
     to = this.#capDate(to);
     const key = `${this.#getYearMonthStringFromDate(from)}:${this.#getYearMonthStringFromDate(to)}`;
-    return (
+    const valuePoints: SongStatisticValuePoint[] =
       this.monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
-        ?.mostPlayedSongs ?? []
+        ?.mostPlayedSongs ?? [];
+
+    const limitedValuePoints = valuePoints.slice(0, limit);
+
+    return Promise.all(
+      limitedValuePoints.map(async (valuePoint) => {
+        return {
+          song: await this.songsRepository.getSongById(valuePoint.songId),
+          playCount: valuePoint.value,
+        };
+      }),
     );
   }
 
   async listMostPlayedAlbumsByMonthPeriod(
     from: Date,
     to: Date,
-  ): Promise<AlbumStatisticValuePoint[]> {
+    limit: number = 10,
+  ): Promise<ListMostPlayedAlbumsByMonthPeriodResponse> {
     from = this.#capDate(from);
     to = this.#capDate(to);
     const key = `${this.#getYearMonthStringFromDate(from)}:${this.#getYearMonthStringFromDate(to)}`;
-    return (
+    const mostPlayedAlbums: AlbumStatisticValuePoint[] | undefined =
       this.monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
-        ?.mostPlayedAlbums ?? []
-    );
+        ?.mostPlayedAlbums;
+
+    if (!mostPlayedAlbums) {
+      return [];
+    }
+
+    return mostPlayedAlbums.slice(0, limit).map((mostPlayedAlbum) => {
+      return {
+        artist: mostPlayedAlbum.artist,
+        album: mostPlayedAlbum.album,
+        playCount: mostPlayedAlbum.value,
+      };
+    });
   }
 }
