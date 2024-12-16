@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsDate } from 'class-validator';
+import { IsDate, IsOptional, IsPositive, Max } from 'class-validator';
 import { IsEarlierThanOrEqual } from 'src/core/types/validators/is-earlier-than-or-equal.validator';
 
 export class ListMostPlayedSongsByMonthPeriod {
@@ -13,4 +13,10 @@ export class ListMostPlayedSongsByMonthPeriod {
   @Type(() => Date)
   @IsDate()
   to: Date;
+
+  @Type(() => Number)
+  @IsPositive()
+  @Max(100)
+  @IsOptional()
+  limit: number = 10;
 }
