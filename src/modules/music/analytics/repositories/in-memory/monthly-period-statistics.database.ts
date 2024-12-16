@@ -105,3 +105,6 @@ export class MonthlyPeriodStatisticsDatabase {
     // console.debug({ '#monthyPeriodStatistics': this.#monthyPeriodStatistics });
   }
 }
+
+export const monthlyPeriodStatisticsDatabase =
+  new MonthlyPeriodStatisticsDatabase();

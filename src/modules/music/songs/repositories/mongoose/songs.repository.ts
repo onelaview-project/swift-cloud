@@ -58,7 +58,7 @@ export class SongsRepository implements ISongsRepository, OnModuleInit {
           })),
         );
         console.log(
-          'mongoose/SongsDatabase: Loaded songs from CSV file successfully',
+          'mongoose/SongsRepository: Loaded songs from CSV file successfully',
         );
       });
   }
