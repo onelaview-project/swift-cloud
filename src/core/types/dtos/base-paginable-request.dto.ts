@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsPositive, IsString } from 'class-validator';
+import { IsEnum, IsOptional, IsPositive, IsString, Max } from 'class-validator';
 import { Type } from 'class-transformer';
 import { SortOrder } from '../sort-order';
 import { LastKey } from '../last-key';
@@ -6,6 +6,7 @@ import { LastKey } from '../last-key';
 export class BasePaginableRequestDto {
   @Type(() => Number)
   @IsPositive()
+  @Max(100)
   @IsOptional()
   limit: number = 10;
 
