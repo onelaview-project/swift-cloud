@@ -2,7 +2,7 @@
 GET {{baseUrl}}/artists/Taylor Swift/albums/Folklore/songs
 
 ### With all parameters
-GET {{baseUrl}}/artists/Taylor Swift/albums/Folklore/songs?sortBy=title&sortOrder=ASC&searchFields=title,writers,year&searchTerm=foo&limit=300&lastKey=
+GET {{baseUrl}}/artists/Taylor Swift/albums/Folklore/songs?sortBy=title&sortOrder=ASC&searchFields=title,writers,year&searchTerm=foo&limit=100&lastKey=
 
 ### Sort by title ASC
 GET {{baseUrl}}/artists/Taylor Swift/albums/Folklore/songs?sortBy=title&sortOrder=ASC

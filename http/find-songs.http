@@ -2,7 +2,7 @@
 GET {{baseUrl}}/songs
 
 ### With all parameters
-GET {{baseUrl}}/songs?sortBy=title&sortOrder=ASC&searchFields=title,artist,writers,album,year&searchTerm=foo&limit=300&lastKey=
+GET {{baseUrl}}/songs?sortBy=title&sortOrder=ASC&searchFields=title,artist,writers,album,year&searchTerm=foo&limit=100&lastKey=
 
 ### Sort by title ASC
 GET {{baseUrl}}/songs?sortBy=title&sortOrder=ASC

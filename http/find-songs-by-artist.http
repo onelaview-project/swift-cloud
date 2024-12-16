@@ -2,7 +2,7 @@
 GET {{baseUrl}}/artists/Taylor Swift/songs
 
 ### With all parameters
-GET {{baseUrl}}/artists/Taylor Swift/songs?sortBy=title&sortOrder=ASC&searchFields=title,writers,album,year&searchTerm=foo&limit=300&lastKey=
+GET {{baseUrl}}/artists/Taylor Swift/songs?sortBy=title&sortOrder=ASC&searchFields=title,writers,album,year&searchTerm=foo&limit=100&lastKey=
 
 ### Sort by title ASC
 GET {{baseUrl}}/artists/Taylor Swift/songs?sortBy=title&sortOrder=ASC
