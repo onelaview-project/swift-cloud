@@ -3,11 +3,11 @@ import {
   IAnalyticsRepository,
   ListMostPlayedAlbumsByMonthPeriodResponse,
   ListMostPlayedSongsByMonthPeriodResponse,
-} from '../public-interfaces/analytics-repository.interface';
-import { SongsRepository } from 'src/modules/music/songs/repositories/in-memory/songs.repository';
-import { SongStatisticValuePoint } from '../../entities/song-statistic-value-point.entity';
-import { AlbumStatisticValuePoint } from '../../entities/album-statistic-value-point.entity';
+} from '../../public-interfaces/analytics-repository.interface';
 import { MonthlyPeriodStatisticsDatabase } from './monthly-period-statistics.database';
+import { SongsRepository } from '../songs/songs.repository';
+import { SongStatisticValuePoint } from 'src/modules/music/analytics/entities/song-statistic-value-point.entity';
+import { AlbumStatisticValuePoint } from 'src/modules/music/analytics/entities/album-statistic-value-point.entity';
 
 @Injectable()
 export class AnalyticsRepository implements IAnalyticsRepository {

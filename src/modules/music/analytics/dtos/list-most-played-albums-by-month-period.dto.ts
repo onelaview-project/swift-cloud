@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { IsDate, IsOptional, IsPositive, Max } from 'class-validator';
-import { IsEarlierThanOrEqual } from 'src/core/types/validators/is-earlier-than-or-equal.validator';
+import { IsEarlierThanOrEqual } from 'src/core/validators/is-earlier-than-or-equal.validator';
 
 export class ListMostPlayedAlbumsByMonthPeriod {
   @Type(() => Date)

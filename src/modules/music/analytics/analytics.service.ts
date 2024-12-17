@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { SongsService } from '../songs/songs.service';
 import { Song } from '../songs/entities/song.entity';
-import { IAnalyticsRepository } from './repositories/public-interfaces/analytics-repository.interface';
+import { IAnalyticsRepository } from '../../repository/public-interfaces/analytics-repository.interface';
 
 export type ListMostPlayedSongsByMonthPeriodResponse = {
   song: Song;

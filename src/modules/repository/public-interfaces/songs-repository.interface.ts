@@ -1,7 +1,7 @@
-import { PaginationResponse } from 'src/core/types/pagination-response';
-import { SortOrder } from 'src/core/types/sort-order';
-import { Song } from '../../entities/song.entity';
-import { ID } from 'src/core/types/uuid';
+import { PaginationResponse } from 'src/core/types/pagination-response.interface';
+import { SortOrder } from 'src/core/types/sort-order.enum';
+import { ID } from 'src/core/types/uuid.type';
+import { Song } from 'src/modules/music/songs/entities/song.entity';
 
 export interface FindSongsFilter {
   searchFields?: ('title' | 'artist' | 'writers' | 'album' | 'year')[];

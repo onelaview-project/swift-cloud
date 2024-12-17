@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
-import { Song as SongModel } from 'src/modules/music/songs/repositories/mongoose/songs.schema';
+import { Song as SongModel } from '../songs/songs.schema';
 import {
   IAnalyticsRepository,
   ListMostPlayedAlbumsByMonthPeriodResponse,
   ListMostPlayedSongsByMonthPeriodResponse,
-} from '../public-interfaces/analytics-repository.interface';
+} from '../../public-interfaces/analytics-repository.interface';
 
 @Injectable()
 export class AnalyticsRepository implements IAnalyticsRepository {

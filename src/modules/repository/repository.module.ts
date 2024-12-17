@@ -1,14 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import { SongsRepository as InMemSongsRepository } from '../music/songs/repositories/in-memory/songs.repository';
-import { AnalyticsRepository as InMemAnalyticsRepository } from '../music/analytics/repositories/in-memory/analytics.repository';
-import { SongsRepository as MongooseSongsRepository } from '../music/songs/repositories/mongoose/songs.repository';
-import { AnalyticsRepository as MongooseAnalyticsRepository } from '../music/analytics/repositories/mongoose/analytics.repository';
-import {
-  Song,
-  SongSchema,
-} from '../music/songs/repositories/mongoose/songs.schema';
+import { Song, SongSchema } from './mongoose/songs/songs.schema';
+import { SongsRepository as InMemSongsRepository } from './in-memory/songs/songs.repository';
+import { AnalyticsRepository as InMemAnalyticsRepository } from './in-memory/analytics/analytics.repository';
+import { SongsRepository as MongooseSongsRepository } from './mongoose/songs/songs.repository';
+import { AnalyticsRepository as MongooseAnalyticsRepository } from './mongoose/analytics/analytics.repository';
 
 @Module({})
 export class RepositoryModule {

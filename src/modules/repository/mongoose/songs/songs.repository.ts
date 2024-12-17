@@ -11,14 +11,14 @@ import {
   FindSongsResponse,
   ISongsRepository,
   Pagination,
-} from '../public-interfaces/songs-repository.interface';
-import { ID } from 'src/core/types/uuid';
-import { Song } from '../../entities/song.entity';
+} from '../../public-interfaces/songs-repository.interface';
+import { ID } from 'src/core/types/uuid.type';
 import { Model, Query } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 import { Song as SongModel } from './songs.schema';
-import { SongCsvRow } from '../common/song-csv-row.interface';
-import { SortOrder } from 'src/core/types/sort-order';
+import { SongCsvRow } from '../../common/song-csv-row.interface';
+import { SortOrder } from 'src/core/types/sort-order.enum';
+import { Song } from 'src/modules/music/songs/entities/song.entity';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository, OnModuleInit {

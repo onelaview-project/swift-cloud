@@ -1,7 +1,7 @@
 import * as util from 'util';
 import { SongStatisticValuePoint } from 'src/modules/music/analytics/entities/song-statistic-value-point.entity';
-import { Song } from '../../../songs/entities/song.entity';
 import { AlbumStatisticValuePoint } from 'src/modules/music/analytics/entities/album-statistic-value-point.entity';
+import { Song } from 'src/modules/music/songs/entities/song.entity';
 
 // Combination of all posible month periods
 type MonthlyPeriodStatisticKey =

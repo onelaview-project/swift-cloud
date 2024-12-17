@@ -1,4 +1,4 @@
-import { ID } from 'src/core/types/uuid';
+import { ID } from 'src/core/types/uuid.type';
 
 export class Song {
   id: ID;

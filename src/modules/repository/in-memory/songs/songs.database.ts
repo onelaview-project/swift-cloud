@@ -1,9 +1,9 @@
 import * as fs from 'fs';
 import * as csv from 'csv-parser';
-import { Song } from '../../entities/song.entity';
-import { ID } from 'src/core/types/uuid';
-import { SongCsvRow } from '../common/song-csv-row.interface';
-import { MonthlyPeriodStatisticsDatabase } from 'src/modules/music/analytics/repositories/in-memory/monthly-period-statistics.database';
+import { ID } from 'src/core/types/uuid.type';
+import { SongCsvRow } from '../../common/song-csv-row.interface';
+import { Song } from 'src/modules/music/songs/entities/song.entity';
+import { MonthlyPeriodStatisticsDatabase } from '../analytics/monthly-period-statistics.database';
 
 export class SongsDatabase {
   #songs: Song[] = [];

@@ -1,5 +1,5 @@
-import { LastKey } from './last-key';
-import { SortOrder } from './sort-order';
+import { LastKey } from './last-key.type';
+import { SortOrder } from './sort-order.enum';
 
 export interface PaginationRequest<
   LastKeyType extends LastKey,

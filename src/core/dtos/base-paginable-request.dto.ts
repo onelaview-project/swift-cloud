@@ -1,7 +1,7 @@
 import { IsEnum, IsOptional, IsPositive, IsString, Max } from 'class-validator';
 import { Type } from 'class-transformer';
-import { SortOrder } from '../sort-order';
-import { LastKey } from '../last-key';
+import { SortOrder } from '../types/sort-order.enum';
+import { LastKey } from '../types/last-key.type';
 
 export class BasePaginableRequestDto {
   @Type(() => Number)

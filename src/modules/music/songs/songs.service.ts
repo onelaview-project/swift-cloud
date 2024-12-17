@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { PaginationRequest } from 'src/core/types/pagination-request';
-import { PaginationResponse } from 'src/core/types/pagination-response';
+import { PaginationRequest } from 'src/core/types/pagination-request.interface';
+import { PaginationResponse } from 'src/core/types/pagination-response.interface';
 import { Song } from './entities/song.entity';
+import { ID } from 'src/core/types/uuid.type';
 import {
   FindSongsByArtistAndAlbumFilter,
   FindSongsByArtistFilter,
@@ -10,8 +11,7 @@ import {
   FindSongsFilter,
   ISongsRepository,
   Pagination,
-} from './repositories/public-interfaces/songs-repository.interface';
-import { ID } from 'src/core/types/uuid';
+} from 'src/modules/repository/public-interfaces/songs-repository.interface';
 
 export interface FindSongsRequest
   extends PaginationRequest<ID, 'title' | 'artist' | 'album' | 'year'> {

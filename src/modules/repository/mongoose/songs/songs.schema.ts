@@ -1,5 +1,5 @@
 import { Prop, raw, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Song as SongEntity } from '../../entities/song.entity';
+import { Song as SongEntity } from 'src/modules/music/songs/entities/song.entity';
 import { Document } from 'mongoose';
 
 @Schema()

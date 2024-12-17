@@ -8,12 +8,12 @@ import {
   FindSongsResponse,
   ISongsRepository,
   Pagination,
-} from '../public-interfaces/songs-repository.interface';
-import { Song } from '../../entities/song.entity';
-import { SortOrder } from 'src/core/types/sort-order';
-import { LastKey } from 'src/core/types/last-key';
-import { ID } from 'src/core/types/uuid';
+} from '../../public-interfaces/songs-repository.interface';
+import { SortOrder } from 'src/core/types/sort-order.enum';
+import { LastKey } from 'src/core/types/last-key.type';
+import { ID } from 'src/core/types/uuid.type';
 import { SongsDatabase } from './songs.database';
+import { Song } from 'src/modules/music/songs/entities/song.entity';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository {
