@@ -1,6 +1,6 @@
 # Swift-Cloud
 
-Swift-Cloud is a project built with NestJS as a backend API to query data related to Taylor Swift’s music.
+Swift-Cloud is a project built with NestJS as a simple backend API to query data related to Taylor Swift’s music.
 It supports both MongoDB and an In-Memory Database, and it initializes by loading data from a CSV file on startup.
 
 ## Prerequisites
@@ -11,7 +11,7 @@ Before running this project locally, ensure you have the following installed:
 
 ## Running the project locally
 
-1. Run MongoDB using Docker
+1. Run MongoDB using Docker (This step isn't required if running in In-Memory mode, see "Configuration" section below)
    ```bash
    docker compose up
    ```
@@ -43,9 +43,10 @@ API documentation for this project is available in the Documentation section at 
 - Improve health check logic when running in MongoDB mode
 - Refactor AlbumStatisticValuePoint and SongStatisticValuePoint interfaces to make them real classes
 - Make use of class-validator/class-transformer for entity classes
-- Add unit test / e2e test
-- Refine eslint rules
-- Add logging
-- Add CI/CD configuration
-- Add IaC configuration
+- Add unit test focusing on service (i.e. *.service.ts) first
+- Add e2e test
+- Refine eslint rules (would like to enable rule to automatically sort `import` order)
+- Add logging (make sure it's machine parsable, e.g. in JSON, log format when running in staging/production and human readable when running locally)
+- Add CI/CD configuration (maybe GitHub Actions or AWS CodeBuild/CodePipeline)
+- Add IaC configuration (Terraform or CloudFormation maybe)
 - Integrate with runtime app monitoring platform (e.g. Sentry)
