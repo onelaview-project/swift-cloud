@@ -37,3 +37,15 @@ In both modes:
 
 ## Documentation
 API documentation for this project is available in the Documentation section at [Swift-Cloud Assignment on Notion](https://nitipon.notion.site/Swift-Cloud-Assignment-1592df2ab166807685e0d51948d78095)
+
+## TO-DO
+- Add NestJS ExceptionFilter to formalize error response
+- Improve health check logic when running in MongoDB mode
+- Refactor AlbumStatisticValuePoint and SongStatisticValuePoint interfaces to make them real classes
+- Make use of class-validator/class-transformer for entity classes
+- Add unit test / e2e test
+- Refine eslint rules
+- Add logging
+- Add CI/CD configuration
+- Add IaC configuration
+- Integrate with runtime app monitoring platform (e.g. Sentry)
