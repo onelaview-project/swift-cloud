@@ -13,10 +13,12 @@ import { Song } from '../../entities/song.entity';
 import { SortOrder } from 'src/core/types/sort-order';
 import { LastKey } from 'src/core/types/last-key';
 import { ID } from 'src/core/types/uuid';
-import { songsDatabase } from './songs.database';
+import { SongsDatabase } from './songs.database';
 
 @Injectable()
 export class SongsRepository implements ISongsRepository {
+  readonly #songsDatabase: SongsDatabase = SongsDatabase.createOrGetInstance();
+
   #sortSongsInPlace(
     songs: Song[],
     sortOrder: SortOrder = SortOrder.ASC,
@@ -153,14 +155,14 @@ export class SongsRepository implements ISongsRepository {
   }
 
   async getSongById(id: ID): Promise<Song | undefined> {
-    return songsDatabase.songsById[id];
+    return this.#songsDatabase.songsById[id];
   }
 
   async findSongs(
     filter: FindSongsFilter,
     pagination: Pagination,
   ): Promise<FindSongsResponse> {
-    const sortedAndFilteredSongs = songsDatabase.songs.slice();
+    const sortedAndFilteredSongs = this.#songsDatabase.songs.slice();
 
     return this.#findSongs(sortedAndFilteredSongs, pagination, filter);
   }
@@ -170,7 +172,7 @@ export class SongsRepository implements ISongsRepository {
     filter: FindSongsByArtistFilter,
     pagination: Pagination,
   ): Promise<FindSongsResponse> {
-    const sortedAndFilteredSongs = songsDatabase.songs.filter(
+    const sortedAndFilteredSongs = this.#songsDatabase.songs.filter(
       (song) => song.artist === artist,
     );
 
@@ -183,7 +185,7 @@ export class SongsRepository implements ISongsRepository {
     filter: FindSongsByArtistAndAlbumFilter,
     pagination: Pagination,
   ): Promise<FindSongsResponse> {
-    const sortedAndFilteredSongs = songsDatabase.songs.filter(
+    const sortedAndFilteredSongs = this.#songsDatabase.songs.filter(
       (song) => song.artist === artist && song.album === album,
     );
 
@@ -195,7 +197,7 @@ export class SongsRepository implements ISongsRepository {
     filter: FindSongsByWriterFilter,
     pagination: Pagination,
   ): Promise<FindSongsResponse> {
-    const sortedAndFilteredSongs = songsDatabase.songs.filter((song) =>
+    const sortedAndFilteredSongs = this.#songsDatabase.songs.filter((song) =>
       song.writers.includes(writer),
     );
 
@@ -207,7 +209,7 @@ export class SongsRepository implements ISongsRepository {
     filter: FindSongsByYearFilter,
     pagination: Pagination,
   ): Promise<FindSongsResponse> {
-    const sortedAndFilteredSongs = songsDatabase.songs.filter(
+    const sortedAndFilteredSongs = this.#songsDatabase.songs.filter(
       (song) => song.year === year,
     );
 

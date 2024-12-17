@@ -1,13 +1,19 @@
-import { Module } from '@nestjs/common';
+// import 'dotenv/config';
+
 import { MusicModule } from './modules/music/music.module';
 import { CommonModule } from './modules/common/common.module';
-import { MongooseModule } from '@nestjs/mongoose';
+import { ConfigModule } from '@nestjs/config';
+import { Module } from '@nestjs/common';
+import { RepositoryModule } from './modules/repository/repository.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    RepositoryModule.forRoot(),
     CommonModule,
     MusicModule,
-    MongooseModule.forRoot('mongodb://admin:password@127.0.0.1:27017'),
   ],
 })
 export class AppModule {}

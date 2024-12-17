@@ -19,9 +19,18 @@ interface MonthlyPeriodStatistics {
 
 export class MonthlyPeriodStatisticsDatabase {
   // Store the statistics for each month period
-  #monthyPeriodStatistics: Partial<
+  readonly #monthyPeriodStatistics: Partial<
     Record<MonthlyPeriodStatisticKey, MonthlyPeriodStatistics>
   > = {};
+
+  static instance?: MonthlyPeriodStatisticsDatabase;
+
+  static createOrGetInstance(): MonthlyPeriodStatisticsDatabase {
+    if (!this.instance) {
+      this.instance = new MonthlyPeriodStatisticsDatabase();
+    }
+    return this.instance;
+  }
 
   get monthyPeriodStatistics(): Partial<
     Record<MonthlyPeriodStatisticKey, MonthlyPeriodStatistics>
@@ -105,6 +114,3 @@ export class MonthlyPeriodStatisticsDatabase {
     // console.debug({ '#monthyPeriodStatistics': this.#monthyPeriodStatistics });
   }
 }
-
-export const monthlyPeriodStatisticsDatabase =
-  new MonthlyPeriodStatisticsDatabase();

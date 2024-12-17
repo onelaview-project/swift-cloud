@@ -3,18 +3,27 @@ import * as csv from 'csv-parser';
 import { Song } from '../../entities/song.entity';
 import { ID } from 'src/core/types/uuid';
 import { SongCsvRow } from '../common/song-csv-row.interface';
-import { monthlyPeriodStatisticsDatabase } from 'src/modules/music/analytics/repositories/in-memory/monthly-period-statistics.database';
+import { MonthlyPeriodStatisticsDatabase } from 'src/modules/music/analytics/repositories/in-memory/monthly-period-statistics.database';
 
 export class SongsDatabase {
   #songs: Song[] = [];
   #songsById: Record<ID, Song> = {};
+
+  static instance?: SongsDatabase;
+
+  static createOrGetInstance(): SongsDatabase {
+    if (!this.instance) {
+      this.instance = new SongsDatabase();
+    }
+    return this.instance;
+  }
 
   constructor() {
     this.#loadDataFromCsv();
   }
 
   #loadDataFromCsv() {
-    fs.createReadStream('SwiftCloud - Sheet1 - v2.csv')
+    fs.createReadStream('SwiftCloud - Sheet1.csv')
       .pipe(csv())
       .on('data', (row: SongCsvRow) => {
         const song: Song = {
@@ -32,7 +41,9 @@ export class SongsDatabase {
         };
         this.#songs.push(song);
         this.#songsById[song.id] = song;
-        monthlyPeriodStatisticsDatabase.ingestSongAndCalculateStatistics(song);
+        MonthlyPeriodStatisticsDatabase.createOrGetInstance().ingestSongAndCalculateStatistics(
+          song,
+        );
       })
       .on('end', () => {
         console.log(
@@ -40,7 +51,7 @@ export class SongsDatabase {
         );
         // console.debug(this.#songs);
 
-        monthlyPeriodStatisticsDatabase.finalizeStatistics();
+        MonthlyPeriodStatisticsDatabase.createOrGetInstance().finalizeStatistics();
       });
   }
 
@@ -52,5 +63,3 @@ export class SongsDatabase {
     return this.#songsById;
   }
 }
-
-export const songsDatabase = new SongsDatabase();

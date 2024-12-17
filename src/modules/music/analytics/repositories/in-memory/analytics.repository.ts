@@ -7,10 +7,13 @@ import {
 import { SongsRepository } from 'src/modules/music/songs/repositories/in-memory/songs.repository';
 import { SongStatisticValuePoint } from '../../entities/song-statistic-value-point.entity';
 import { AlbumStatisticValuePoint } from '../../entities/album-statistic-value-point.entity';
-import { monthlyPeriodStatisticsDatabase } from './monthly-period-statistics.database';
+import { MonthlyPeriodStatisticsDatabase } from './monthly-period-statistics.database';
 
 @Injectable()
 export class AnalyticsRepository implements IAnalyticsRepository {
+  readonly #monthlyPeriodStatisticsDatabase: MonthlyPeriodStatisticsDatabase =
+    MonthlyPeriodStatisticsDatabase.createOrGetInstance();
+
   constructor(
     @Inject('ISongsRepository')
     private readonly songsRepository: SongsRepository,
@@ -36,7 +39,7 @@ export class AnalyticsRepository implements IAnalyticsRepository {
     to = this.#capDate(to);
     const key = `${this.#getYearMonthStringFromDate(from)}:${this.#getYearMonthStringFromDate(to)}`;
     const valuePoints: SongStatisticValuePoint[] =
-      monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
+      this.#monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
         ?.mostPlayedSongs ?? [];
 
     const limitedValuePoints = valuePoints.slice(0, limit);
@@ -60,7 +63,7 @@ export class AnalyticsRepository implements IAnalyticsRepository {
     to = this.#capDate(to);
     const key = `${this.#getYearMonthStringFromDate(from)}:${this.#getYearMonthStringFromDate(to)}`;
     const mostPlayedAlbums: AlbumStatisticValuePoint[] | undefined =
-      monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
+      this.#monthlyPeriodStatisticsDatabase.monthyPeriodStatistics[key]
         ?.mostPlayedAlbums;
 
     if (!mostPlayedAlbums) {

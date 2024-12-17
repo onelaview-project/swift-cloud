@@ -28,7 +28,7 @@ export class SongsRepository implements ISongsRepository, OnModuleInit {
 
   onModuleInit() {
     const songs = [];
-    fs.createReadStream('SwiftCloud - Sheet1 - v2.csv')
+    fs.createReadStream('SwiftCloud - Sheet1.csv')
       .pipe(csv())
       .on('data', (row: SongCsvRow) => {
         const song = {
