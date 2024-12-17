@@ -39,7 +39,7 @@ export class MonthlyPeriodStatisticsDatabase {
   }
 
   ingestSongAndCalculateStatistics(song: Song) {
-    const monthlyPlayCounts = [...song.monthlyPlayCounts.entries()];
+    const monthlyPlayCounts = Object.entries(song.monthlyPlayCounts);
 
     for (
       let outerIndex = 0;

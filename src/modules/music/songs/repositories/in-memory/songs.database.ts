@@ -33,11 +33,11 @@ export class SongsDatabase {
           writers: row.Writer.split('\n'),
           album: row.Album,
           year: parseInt(row.Year),
-          monthlyPlayCounts: new Map([
-            ['2024-06', parseInt(row['Plays - June'])],
-            ['2024-07', parseInt(row['Plays - July'])],
-            ['2024-08', parseInt(row['Plays - August'])],
-          ]),
+          monthlyPlayCounts: {
+            '2024-06': parseInt(row['Plays - June']),
+            '2024-07': parseInt(row['Plays - July']),
+            '2024-08': parseInt(row['Plays - August']),
+          },
         };
         this.#songs.push(song);
         this.#songsById[song.id] = song;

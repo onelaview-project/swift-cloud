@@ -13,7 +13,7 @@ export class ArtistsController {
   constructor(private readonly songsService: SongsService) {}
 
   @Get('/:artist/songs')
-  findSongsByArtist(
+  async findSongsByArtist(
     @Param('artist') artist: string,
     @Query() dto: FindSongsByArtistDto,
   ): Promise<FindSongsResponse> {
@@ -33,7 +33,7 @@ export class ArtistsController {
   }
 
   @Get('/:artist/albums/:album/songs')
-  findSongsByArtistAndAlbum(
+  async findSongsByArtistAndAlbum(
     @Param('artist') artist: string,
     @Param('album') album: string,
     @Query() dto: FindSongsByArtistAndAlbumDto,

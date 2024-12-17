@@ -11,7 +11,7 @@ export class YearsController {
   constructor(private readonly songsService: SongsService) {}
 
   @Get('/:year/songs')
-  findSongsByYear(
+  async findSongsByYear(
     @Param('year', new ParseIntPipe()) year: number,
     @Query() dto: FindSongsByYearDto,
   ): Promise<FindSongsResponse> {

@@ -11,7 +11,7 @@ export class SongsController {
   constructor(private readonly songsService: SongsService) {}
 
   @Get()
-  findSongs(@Query() dto: FindSongsDto): Promise<FindSongsResponse> {
+  async findSongs(@Query() dto: FindSongsDto): Promise<FindSongsResponse> {
     console.log('SongsController.findSongs', { dto });
 
     const request: FindSongsRequest = {

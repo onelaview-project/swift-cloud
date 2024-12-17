@@ -11,7 +11,7 @@ export class WritersController {
   constructor(private readonly songsService: SongsService) {}
 
   @Get('/:writer/songs')
-  findSongsByWriter(
+  async findSongsByWriter(
     @Param('writer') writer: string,
     @Query() dto: FindSongsByWriterDto,
   ): Promise<FindSongsResponse> {

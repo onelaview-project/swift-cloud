@@ -12,7 +12,7 @@ export class AnalyticsController {
   constructor(private readonly analyticsService: AnalyticsService) {}
 
   @Get('/mostPlayedByMonthPeriod/songs')
-  listMostPlayedSongsByMonthPeriod(
+  async listMostPlayedSongsByMonthPeriod(
     @Query() dto: ListMostPlayedSongsByMonthPeriod,
   ): Promise<ListMostPlayedSongsByMonthPeriodResponse> {
     console.log('AnalyticsController.listMostPlayedSongsByMonthPeriod', {
@@ -26,7 +26,7 @@ export class AnalyticsController {
   }
 
   @Get('/mostPlayedByMonthPeriod/albums')
-  listMostPlayedAlbumsByMonthPeriod(
+  async listMostPlayedAlbumsByMonthPeriod(
     @Query() dto: ListMostPlayedAlbumsByMonthPeriod,
   ): Promise<ListMostPlayedAlbumsByMonthPeriodResponse> {
     console.log('AnalyticsController.listMostPlayedAlbumsByMonthPeriod', {
