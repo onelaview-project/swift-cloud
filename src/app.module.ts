@@ -1,5 +1,3 @@
-// import 'dotenv/config';
-
 import { MusicModule } from './modules/music/music.module';
 import { CommonModule } from './modules/common/common.module';
 import { ConfigModule } from '@nestjs/config';
