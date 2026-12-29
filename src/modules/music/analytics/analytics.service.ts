@@ -1,5 +1,4 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { SongsService } from '../songs/songs.service';
 import { Song } from '../songs/entities/song.entity';
 import { IAnalyticsRepository } from '../../repository/public-interfaces/analytics-repository.interface';
 
@@ -19,7 +18,6 @@ export class AnalyticsService {
   constructor(
     @Inject('IAnalyticsRepository')
     private readonly analyticsRepository: IAnalyticsRepository,
-    private readonly songsService: SongsService,
   ) {}
 
   async listMostPlayedSongsByMonthPeriod(
